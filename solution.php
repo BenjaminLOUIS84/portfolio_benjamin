@@ -16,20 +16,47 @@ require_once __DIR__ . '/config.php';
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Service",
-      "name": "Création de Boutique E-commerce Clé en Main",
-      "provider": {
-        "@type": "Organization",
-        "name": "<?= SITE_NAME ?>",
-        "url": "https://benjaminlouis.eu/solution.php"
+      "@graph": [
+        {
+        "@type": "Service",
+        "name": "Création de Boutique E-commerce Clé en Main",
+        "provider": {
+            "@type": "Organization",
+            "@id": "https://benjaminlouis.eu/#business",
+            "name": "Benjamin Louis - Développeur Web & E-Commerce",
+            "url": "https://benjaminlouis.eu/solution.php"
+        },
+        "logo": "https://benjaminlouis.eu/images/logoBenjaminLouis.png",
+      "image": "https://benjaminlouis.eu/images/logoBenjaminLouis.png",
+      "description": "Création de boutiques en ligne clé en main et sites vitrines sur-mesure sans abonnement.",
+      
+      "founder": {
+        "@type": "Person",
+        "name": "Benjamin Louis",
+        "sameAs": [
+          "https://www.linkedin.com/in/benjamin-louis-a7965519b",
+          "https://github.com/BenjaminLOUIS84"
+        ]
       },
-      "offers": {
-        "@type": "Offer",
-        "price": "990.00",
-        "priceCurrency": "EUR"
-      }
+        "offers": {
+            "@type": "Offer",
+            "price": "990.00",
+            "priceCurrency": "EUR"
+        }
+        }
+    
+      ]
     }
     </script>
+    <!-- Open Graph -->
+    <meta property="og:title" content="Solution E-commerce Clé en Main – 990€ HT | Benjamin Louis">
+    <meta property="og:description" content="Obtenez votre boutique en ligne professionnelle clé en main, sans abonnement, avec paiement sécurisé et gestion simplifiée.">
+    <meta property="og:url" content="https://benjaminlouis.eu/solution.php">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Benjamin Louis">
+    <meta property="og:image" content="https://benjaminlouis.eu/images/logoBenjaminLouis.png">
+    <meta property="og:image:alt" content="Solution E-commerce Clé en Main – 990€ HT par Benjamin Louis">
+    <meta property="og:locale" content="fr_FR">
        
 </head>
 
@@ -157,10 +184,49 @@ require_once __DIR__ . '/config.php';
             <a href="https://benjaminlouis.eu/cgv.php" data-fr="Conditions Générales de Ventes" data-en="General Terms and Conditions" style="color: #4a5568; text-decoration: none; margin: 0 5px;">Conditions Générales de Vente</a>
         </div>
     </footer>
+    <div id="info">
+        <div class="pied">
+          <figure>
+            <a href="https://benjaminlouis.eu/index.html"><img class="size" src="images/logoBenjaminLouis.png"
+                alt="Logo Benjamin Louis"></a>
+          </figure>
+          <div class="reseaux">
+            <a href="https://www.linkedin.com/in/benjamin-louis-a7965519b" target="_blank"
+              rel="noopener noreferrer"><img class="ico" src="images/linkedin.jpg" alt="LinkedIn"></a>
+            <a href="https://www.github.com/BenjaminLOUIS84" target="_blank" rel="noopener noreferrer"><img class="ico"
+                src="images/github.jpg" alt="GitHub"></a>
+          </div>
+        </div>
+      </div>
 
 </div>
+<script>
+    let currentLang = localStorage.getItem('lang') || 'fr';
 
-<script src="js/script.js"></script>
+    function applyLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('lang', lang);
+      document.documentElement.lang = lang;
+
+      const langBtn = document.getElementById('lang-btn');
+      if (langBtn) {
+        langBtn.textContent = lang === 'fr' ? '🇬🇧 EN' : '🇫🇷 FR';
+      }
+
+      document.querySelectorAll('[data-fr][data-en]').forEach((el) => {
+        el.textContent = el.getAttribute(`data-${lang}`);
+      });
+    }
+
+    function toggleLanguage() {
+      applyLanguage(currentLang === 'fr' ? 'en' : 'fr');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      applyLanguage(currentLang);
+    });
+  </script>
+  <script src="https://benjaminlouis.eu/js/script.js"></script>
 <script>
     function updateTotal() {
         var chk = document.getElementById('opt_multilingue');

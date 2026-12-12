@@ -7,32 +7,47 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>À propos — Benjamin Louis | Développeur Web Freelance</title>
-  <meta name="description" content="Découvrez le parcours et les services de Benjamin Louis, créateur de sites internet et boutiques e-commerce clé en main.">
-
+  <meta name="description"
+    content="Découvrez le parcours et les services de Benjamin Louis, créateur de sites internet et boutiques e-commerce clé en main.">
+  <link rel="canonical" href="https://benjaminlouis.eu/a-propos.html">
   <link rel="stylesheet" href="https://benjaminlouis.eu/style.css">
-  <script>
-    let currentLang = 'fr';
 
-    function toggleLanguage() {
-      currentLang = currentLang === 'fr' ? 'en' : 'fr';
-      const langBtn = document.getElementById('lang-btn');
+  <!-- Données structurées JSON-LD -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "@id": "https://benjaminlouis.eu/a-propos.html#webpage",
+  "url": "https://benjaminlouis.eu/a-propos.html",
+  "name": "À propos - Benjamin Louis | Développeur Web Freelance",
+  "description": "Découvrez le parcours, les compétences et les services de développement web et e-commerce de Benjamin Louis.",
+  "isPartOf": {
+    "@id": "https://benjaminlouis.eu/#website"
+  },
+  "mainEntity": {
+    "@id": "https://benjaminlouis.eu/#business"
+  },
+  "inLanguage": ["fr", "en"]
+  "sameAs": [
+        "https://www.linkedin.com/in/benjamin-louis-a7965519b",
+        "https://github.com/BenjaminLOUIS84"
+      ]
+}
+</script>
 
-      if (langBtn) {
-        langBtn.textContent = currentLang === 'fr' ? '🇬🇧 EN' : '🇫🇷 FR';
-      }
+  <!-- Open Graph -->
+  <meta property="og:title" content="À propos – Benjamin Louis | Développeur Web Freelance">
+  <meta property="og:description"
+    content="Découvrez le parcours, les compétences et les services de développement web et e-commerce de Benjamin Louis.">
+  <meta property="og:url" content="https://benjaminlouis.eu/a-propos.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Benjamin Louis">
+  <meta property="og:image" content="https://benjaminlouis.eu/images/logoBenjaminLouis.png">
+  <meta property="og:image:alt" content="Logo Benjamin Louis – Développeur Web Freelance">
+  <meta property="og:locale" content="fr_FR">
 
-      // Met à jour tous les éléments contenant data-fr et data-en
-      document.querySelectorAll('[data-fr][data-en]').forEach(el => {
-        el.textContent = el.getAttribute(`data-${currentLang}`);
-      });
 
-      // Gestion spécifique pour la valeur du bouton d'envoi du formulaire
-      const submitBtn = document.getElementById('submit-btn');
-      if (submitBtn) {
-        submitBtn.value = currentLang === 'fr' ? 'ENVOYER' : 'SEND';
-      }
-    }
-  </script>
+
 </head>
 
 <body>
@@ -50,7 +65,7 @@
       </div>
 
       <div class="burger">
-        <a href="menu.html"><img src="./images/burger.png" class="meal" alt="Menu"></a>
+        <a href="menu.html"><img src="images/burger.png" class="meal" alt="Menu"></a>
       </div>
     </div>
 
@@ -72,16 +87,23 @@
       <div class="border">
 
         <p data-fr="Spécialisé dans le développement d'applications web et de boutiques en ligne performantes (HTML, CSS, JavaScript, PHP, MySQL, Symfony), je conçois des solutions digitales clés en main, pensées pour être simples d'utilisation, sécurisées et immédiatement rentables."
-           data-en="Specialized in web development and high-performance online stores (HTML, CSS, JavaScript, PHP, MySQL, Symfony), I create turnkey digital solutions designed to be easy to use, secure, and cost-effective.">
-          Spécialisé dans le développement d'applications web et de boutiques en ligne performantes (HTML, CSS, JavaScript, PHP, MySQL, Symfony), je conçois des solutions digitales clés en main, pensées pour être simples d'utilisation, sécurisées et immédiatement rentables.
+          data-en="Specialized in web development and high-performance online stores (HTML, CSS, JavaScript, PHP, MySQL, Symfony), I create turnkey digital solutions designed to be easy to use, secure, and cost-effective.">
+          Spécialisé dans le développement d'applications web et de boutiques en ligne performantes (HTML, CSS,
+          JavaScript, PHP, MySQL, Symfony), je conçois des solutions digitales clés en main, pensées pour être simples
+          d'utilisation, sécurisées et immédiatement rentables.
         </p>
 
         <br>
         <h2 data-fr="Mes Engagements" data-en="My Commitments">Mes Engagements</h2>
         <br>
-        <p data-fr="• Prise en charge intégrale : De la conception à la mise en ligne." data-en="• Full Management: From design to deployment.">• Prise en charge intégrale : De la conception à la mise en ligne.</p>
-        <p data-fr="• Zéro abonnement caché sur les solutions e-commerce." data-en="• Zero hidden subscriptions on e-commerce packages.">• Zéro abonnement caché sur les solutions e-commerce.</p>
-        <p data-fr="• Référencement (SEO) et sécurité optimisés." data-en="• Optimized SEO & Security.">• Référencement (SEO) et sécurité optimisés.</p>
+        <p data-fr="• Prise en charge intégrale : De la conception à la mise en ligne."
+          data-en="• Full Management: From design to deployment.">• Prise en charge intégrale : De la conception à la
+          mise en ligne.</p>
+        <p data-fr="• Zéro abonnement caché sur les solutions e-commerce."
+          data-en="• Zero hidden subscriptions on e-commerce packages.">• Zéro abonnement caché sur les solutions
+          e-commerce.</p>
+        <p data-fr="• Référencement (SEO) et sécurité optimisés." data-en="• Optimized SEO & Security.">• Référencement
+          (SEO) et sécurité optimisés.</p>
 
       </div>
 
@@ -91,25 +113,94 @@
     </section>
 
     <div class="button">
-      <a class="ancre" href="portfolio.html" data-fr="DECOUVRIR MON PORTFOLIO" data-en="DISCOVER MY PORTFOLIO">DÉCOUVRIR MON PORTFOLIO</a>
+      <a class="ancre" href="portfolio.html" data-fr="DECOUVRIR MON PORTFOLIO" data-en="DISCOVER MY PORTFOLIO">DÉCOUVRIR
+        MON PORTFOLIO</a>
     </div>
 
-    <footer style="text-align: center; margin-top: 40px; margin-bottom: 20px; padding-top: 20px; border-top: 1px solid #e2e8f0; font-size: 0.85rem; color: #718096;">
+    <footer
+      style="text-align: center; margin-top: 40px; margin-bottom: 20px; padding-top: 20px; border-top: 1px solid #e2e8f0; font-size: 0.85rem; color: #718096;">
       <!--<div style="margin-bottom: 10px;">
           <a href="#" style="color: #4a5568; margin: 0 5px;"><i class="fab fa-facebook"></i></a>
           <a href="#" style="color: #4a5568; margin: 0 5px;"><i class="fab fa-youtube"></i></a>
       </div>-->
       <div>
-          <a href="https://benjaminlouis.eu/mentions.php" data-fr="Mentions légales"
-                data-en="Legal notices" style="color: #4a5568; text-decoration: none; margin: 0 10px;">Mentions Légales</a> |
-          <a href="https://benjaminlouis.eu/cgv.php" data-fr="Conditions Générales de Ventes" data-en="General Terms and Conditions" style="color: #4a5568; text-decoration: none; margin: 0 10px;">Conditions Générales de Vente</a>
+        <a href="https://benjaminlouis.eu/mentions.php" data-fr="Mentions légales" data-en="Legal notices"
+          style="color: #4a5568; text-decoration: none; margin: 0 10px;">Mentions Légales</a> |
+        <a href="https://benjaminlouis.eu/cgv.php" data-fr="Conditions Générales de Ventes"
+          data-en="General Terms and Conditions"
+          style="color: #4a5568; text-decoration: none; margin: 0 10px;">Conditions Générales de Vente</a>
       </div>
 
     </footer>
+
+    <div id="info">
+      <div class="pied">
+        <figure>
+          <a href="https://benjaminlouis.eu/index.html"><img class="size" src="images/logoBenjaminLouis.png"
+              alt="Logo Benjamin Louis"></a>
+        </figure>
+        <div class="reseaux">
+          <a href="https://www.linkedin.com/in/benjamin-louis-a7965519b" target="_blank" rel="noopener noreferrer"><img
+              class="ico" src="images/linkedin.jpg" alt="LinkedIn"></a>
+          <a href="https://www.github.com/BenjaminLOUIS84" target="_blank" rel="noopener noreferrer"><img class="ico"
+              src="images/github.jpg" alt="GitHub"></a>
+        </div>
+      </div>
+    </div>
+
   </main>
+  <!--<script>
+    let currentLang = 'fr';
 
-  <script src="js/script.js"></script>
+    function toggleLanguage() {
+      currentLang = currentLang === 'fr' ? 'en' : 'fr';
+      const langBtn = document.getElementById('lang-btn');
+
+      if (langBtn) {
+        langBtn.textContent = currentLang === 'fr' ? '🇬🇧 EN' : '🇫🇷 FR';
+      }
+
+      // Met à jour tous les éléments contenant data-fr et data-en
+      document.querySelectorAll('[data-fr][data-en]').forEach(el => {
+        el.textContent = el.getAttribute(`data-${currentLang}`);
+      });
+
+      // Gestion spécifique pour la valeur du bouton d'envoi du formulaire
+      const submitBtn = document.getElementById('submit-btn');
+      if (submitBtn) {
+        submitBtn.value = currentLang === 'fr' ? 'ENVOYER' : 'SEND';
+      }
+    }
+  </script>-->
+  <script src="https://benjaminlouis.eu/js/script.js"></script>
+
+  <script>
+    let currentLang = localStorage.getItem('lang') || 'fr';
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('lang', lang);
+      document.documentElement.lang = lang;
+
+      const langBtn = document.getElementById('lang-btn');
+      if (langBtn) {
+        langBtn.textContent = lang === 'fr' ? '🇬🇧 EN' : '🇫🇷 FR';
+      }
+
+      document.querySelectorAll('[data-fr][data-en]').forEach((el) => {
+        el.textContent = el.getAttribute(`data-${lang}`);
+      });
+    }
+
+    function toggleLanguage() {
+      applyLanguage(currentLang === 'fr' ? 'en' : 'fr');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      applyLanguage(currentLang);
+    });
+  </script>
+
 </body>
-</html>
 
- 
+</html>

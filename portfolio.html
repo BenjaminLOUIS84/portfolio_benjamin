@@ -8,31 +8,43 @@
 
   <title>Portfolio — Benjamin Louis | Réalisations Web & E-Commerce</title>
   <meta name="description" content="Découvrez les réalisations de Benjamin Louis : boutiques e-commerce, sites vitrines professionnels et applications web sur-mesure.">
-
+  <link rel="canonical" href="https://benjaminlouis.eu/portfolio.html">
   <link rel="stylesheet" href="https://benjaminlouis.eu/style.css">
-  <script>
-    let currentLang = 'fr';
+  
+  <!-- Données structurées JSON-LD -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": "https://benjaminlouis.eu/portfolio.html#webpage",
+  "url": "https://benjaminlouis.eu/portfolio.html",
+  "name": "Portfolio - Benjamin Louis | Réalisations Web & E-Commerce",
+  "description": "Découvrez les réalisations web et e-commerce de Benjamin Louis : sites vitrines sur-mesure et boutiques en ligne clé en main.",
+  "isPartOf": {
+    "@id": "https://benjaminlouis.eu/#website"
+  },
+  "about": {
+    "@id": "https://benjaminlouis.eu/#business"
+  },
+  "inLanguage": ["fr", "en"]
+  "sameAs": [
+          "https://www.linkedin.com/in/benjamin-louis-a7965519b",
+          "https://github.com/BenjaminLOUIS84"
+        ]
+}
+</script>
 
-    function toggleLanguage() {
-      currentLang = currentLang === 'fr' ? 'en' : 'fr';
-      const langBtn = document.getElementById('lang-btn');
+<!-- Open Graph -->
+<meta property="og:title" content="Portfolio – Benjamin Louis | Réalisations Web & E-Commerce">
+<meta property="og:description" content="Découvrez les réalisations web et e-commerce de Benjamin Louis : sites vitrines sur-mesure et boutiques en ligne clé en main.">
+<meta property="og:url" content="https://benjaminlouis.eu/portfolio.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Benjamin Louis">
+<meta property="og:image" content="https://benjaminlouis.eu/images/logoBenjaminLouis.png">
+<meta property="og:image:alt" content="Portfolio Benjamin Louis – Réalisations Web & E-Commerce">
+<meta property="og:locale" content="fr_FR">
 
-      if (langBtn) {
-        langBtn.textContent = currentLang === 'fr' ? '🇬🇧 EN' : '🇫🇷 FR';
-      }
-
-      // Met à jour tous les éléments contenant data-fr et data-en
-      document.querySelectorAll('[data-fr][data-en]').forEach(el => {
-        el.textContent = el.getAttribute(`data-${currentLang}`);
-      });
-
-      // Gestion spécifique pour la valeur du bouton d'envoi du formulaire
-      const submitBtn = document.getElementById('submit-btn');
-      if (submitBtn) {
-        submitBtn.value = currentLang === 'fr' ? 'ENVOYER' : 'SEND';
-      }
-    }
-  </script>
+ 
 </head>
 
 <body>
@@ -50,7 +62,7 @@
       </div>
 
       <div class="burger">
-        <a href="menu.html"><img src="./images/burger.png" class="meal" alt="Menu"></a>
+        <a href="menu.html"><img src="images/burger.png" class="meal" alt="Menu"></a>
       </div>
     </div>
 
@@ -199,9 +211,73 @@
       </div>
 
     </footer>
+    
+      <div id="info">
+        <div class="pied">
+          <figure>
+            <a href="https://benjaminlouis.eu/index.html"><img class="size" src="images/logoBenjaminLouis.png"
+                alt="Logo Benjamin Louis"></a>
+          </figure>
+          <div class="reseaux">
+            <a href="https://www.linkedin.com/in/benjamin-louis-a7965519b" target="_blank"
+              rel="noopener noreferrer"><img class="ico" src="images/linkedin.jpg" alt="LinkedIn"></a>
+            <a href="https://www.github.com/BenjaminLOUIS84" target="_blank" rel="noopener noreferrer"><img class="ico"
+                src="images/github.jpg" alt="GitHub"></a>
+          </div>
+        </div>
+      </div>
   </main>
+  <!--<script>
+    let currentLang = 'fr';
 
-  <script src="js/script.js"></script>
+    function toggleLanguage() {
+      currentLang = currentLang === 'fr' ? 'en' : 'fr';
+      const langBtn = document.getElementById('lang-btn');
+
+      if (langBtn) {
+        langBtn.textContent = currentLang === 'fr' ? '🇬🇧 EN' : '🇫🇷 FR';
+      }
+
+      // Met à jour tous les éléments contenant data-fr et data-en
+      document.querySelectorAll('[data-fr][data-en]').forEach(el => {
+        el.textContent = el.getAttribute(`data-${currentLang}`);
+      });
+
+      // Gestion spécifique pour la valeur du bouton d'envoi du formulaire
+      const submitBtn = document.getElementById('submit-btn');
+      if (submitBtn) {
+        submitBtn.value = currentLang === 'fr' ? 'ENVOYER' : 'SEND';
+      }
+    }
+  </script>-->
+    <script>
+    let currentLang = localStorage.getItem('lang') || 'fr';
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('lang', lang);
+      document.documentElement.lang = lang;
+
+      const langBtn = document.getElementById('lang-btn');
+      if (langBtn) {
+        langBtn.textContent = lang === 'fr' ? '🇬🇧 EN' : '🇫🇷 FR';
+      }
+
+      document.querySelectorAll('[data-fr][data-en]').forEach((el) => {
+        el.textContent = el.getAttribute(`data-${lang}`);
+      });
+    }
+
+    function toggleLanguage() {
+      applyLanguage(currentLang === 'fr' ? 'en' : 'fr');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      applyLanguage(currentLang);
+    });
+  </script>
+  <script src="https://benjaminlouis.eu/js/script.js"></script>
+
 </body>
 </html>
 

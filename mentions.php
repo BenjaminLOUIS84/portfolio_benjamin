@@ -12,32 +12,20 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Cette page expose les mentions légales de ce site web">
+    <link rel="canonical" href="https://benjaminlouis.eu/mentions.php">
+    <title>Mentions Légales — <?= htmlspecialchars(SITE_NAME, ENT_QUOTES, 'UTF-8') ?></title>
 
-    <title>Mentions Légales — <?= SITE_NAME ?></title>
+    
+    <!-- Open Graph -->
+<meta property="og:title" content="Mentions légales – <?= htmlspecialchars(SITE_NAME, ENT_QUOTES, 'UTF-8') ?>">
+<meta property="og:description" content="Mentions légales et informations éditoriales du site de Benjamin Louis.">
+<meta property="og:url" content="https://benjaminlouis.eu/mentions.php">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="<?= htmlspecialchars(SITE_NAME, ENT_QUOTES, 'UTF-8') ?>">
+<meta property="og:image" content="https://benjaminlouis.eu/images/logoBenjaminLouis.png">
+<meta property="og:image:alt" content="Logo Benjamin Louis">
+<meta property="og:locale" content="fr_FR">
 
-    <script>
-        let currentLang = 'fr';
-
-        function toggleLanguage() {
-            currentLang = currentLang === 'fr' ? 'en' : 'fr';
-            const langBtn = document.getElementById('lang-btn');
-
-            if (langBtn) {
-                langBtn.textContent = currentLang === 'fr' ? '🇬🇧 EN' : '🇫🇷 FR';
-            }
-
-            // Met à jour tous les éléments contenant data-fr et data-en
-            document.querySelectorAll('[data-fr][data-en]').forEach(el => {
-                el.textContent = el.getAttribute(`data-${currentLang}`);
-            });
-
-            // Gestion spécifique pour la valeur du bouton d'envoi du formulaire
-            const submitBtn = document.getElementById('submit-btn');
-            if (submitBtn) {
-                submitBtn.value = currentLang === 'fr' ? 'ENVOYER' : 'SEND';
-            }
-        }
-    </script>
 </head>
 
 <body>
@@ -179,6 +167,29 @@
                     </div>
                 </div>
             </footer>
+             <script>
+        let currentLang = 'fr';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'fr' ? 'en' : 'fr';
+            const langBtn = document.getElementById('lang-btn');
+
+            if (langBtn) {
+                langBtn.textContent = currentLang === 'fr' ? '🇬🇧 EN' : '🇫🇷 FR';
+            }
+
+            // Met à jour tous les éléments contenant data-fr et data-en
+            document.querySelectorAll('[data-fr][data-en]').forEach(el => {
+                el.textContent = el.getAttribute(`data-${currentLang}`);
+            });
+
+            // Gestion spécifique pour la valeur du bouton d'envoi du formulaire
+            const submitBtn = document.getElementById('submit-btn');
+            if (submitBtn) {
+                submitBtn.value = currentLang === 'fr' ? 'ENVOYER' : 'SEND';
+            }
+        }
+    </script>
         </section>
 
     </main>

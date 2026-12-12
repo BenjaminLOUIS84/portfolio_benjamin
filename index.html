@@ -12,38 +12,54 @@
   <link rel="canonical" href="https://benjaminlouis.eu">
   <meta name="google-site-verification" content="DhP-qp1dWYrrcN15OUX-Bmow0aaei8QXI-bpejVEhIU" />
 
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://benjaminlouis.eu/#website",
+      "url": "https://benjaminlouis.eu/",
+      "name": "Benjamin Louis – Développeur Web & E-Commerce",
+      "inLanguage": ["fr", "en"]
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://benjaminlouis.eu/#business",
+      "name": "Benjamin Louis",
+      "url": "https://benjaminlouis.eu/",
+      "logo": "https://benjaminlouis.eu/images/logoBenjaminLouis.png",
+      "image": "https://benjaminlouis.eu/images/logoBenjaminLouis.png",
+      "description": "Création de boutiques en ligne clé en main et sites vitrines sur-mesure sans abonnement.",
+      "sameAs": [
+        "https://www.linkedin.com/in/benjamin-louis-a7965519b",
+        "https://github.com/BenjaminLOUIS84"
+      ],
+      "founder": {
+        "@type": "Person",
+        "name": "Benjamin Louis",
+        "sameAs": [
+          "https://www.linkedin.com/in/benjamin-louis-a7965519b",
+          "https://github.com/BenjaminLOUIS84"
+        ]
+      }
+    }
+  ]
+}
+</script>
   <!-- Open Graph -->
   <meta property="og:title" content="Benjamin Louis — Développeur Web & E-Commerce">
   <meta property="og:description"
     content="Création de boutiques en ligne clé en main et sites vitrines sur-mesure sans abonnement.">
   <meta property="og:url" content="https://benjaminlouis.eu">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Benjamin Louis">
   <meta property="og:image" content="https://benjaminlouis.eu/images/logoBenjaminLouis.png">
+  <meta property="og:image:alt" content="Logo Benjamin Louis - Développeur Web & Solution E-Commerce clé en main">
+  <meta property="og:locale" content="fr_FR">
 
   <link rel="stylesheet" href="https://benjaminlouis.eu/style.css">
-  <script>
-    let currentLang = 'fr';
 
-    function toggleLanguage() {
-      currentLang = currentLang === 'fr' ? 'en' : 'fr';
-      const langBtn = document.getElementById('lang-btn');
-
-      if (langBtn) {
-        langBtn.textContent = currentLang === 'fr' ? '🇬🇧 EN' : '🇫🇷 FR';
-      }
-
-      // Met à jour tous les éléments contenant data-fr et data-en
-      document.querySelectorAll('[data-fr][data-en]').forEach(el => {
-        el.textContent = el.getAttribute(`data-${currentLang}`);
-      });
-
-      // Gestion spécifique pour la valeur du bouton d'envoi du formulaire
-      const submitBtn = document.getElementById('submit-btn');
-      if (submitBtn) {
-        submitBtn.value = currentLang === 'fr' ? 'ENVOYER' : 'SEND';
-      }
-    }
-  </script>
 
 </head>
 
@@ -64,7 +80,8 @@
 
       <!-- MENU BURGER -->
       <div class="burger">
-        <a href="https://benjaminlouis.eu/menu.html"><img src="./images/burger.png" class="meal" alt="Menu" title="Menu"></a>
+        <a href="https://benjaminlouis.eu/menu.html"><img src="./images/burger.png" class="meal" alt="Menu"
+            title="Menu"></a>
       </div>
     </div>
 
@@ -99,184 +116,270 @@
         vos projets web.
       </figcaption>
 
-      
-    <section class="accueil">
-  <h2 data-fr="Dépannage Informatique & Assistance Web" data-en="Computer Troubleshooting & Web Assistance">Dépannage Informatique &amp; Assistance Web</h2>
 
-  <div class="service-cards-row">
-    <!-- Carte 1 : Dépannage Informatique (79 €) -->
-    <article class="service-card">
-      <div class="service-card-header">
-        <h3 data-fr="Dépannage Informatique" data-en="Computer Troubleshooting">Dépannage Informatique</h3>
-        <span class="service-price">79 € <small data-fr="forfait" data-en="flat rate">forfait</small></span>
-      </div>
-      <p class="service-subtitle" data-fr="Remise au propre PC & Sauvegarde" data-en="PC Cleanup & Backup">Remise au propre PC &amp; Sauvegarde</p>
-      <ul class="service-list">
-        <li data-fr="Diagnostic & nettoyage complet" data-en="Full diagnostic & cleanup">Diagnostic &amp; nettoyage complet</li>
-        <li data-fr="Mises à jour & sécurité de base" data-en="Updates & basic security">Mises à jour &amp; sécurité de base</li>
-        <li data-fr="Configuration sauvegarde fichiers" data-en="File backup setup">Configuration sauvegarde fichiers</li>
-        <li data-fr="Déblocage mail / imprimante" data-en="Email / printer troubleshooting">Déblocage mail / imprimante</li>
-      </ul>
-      <p class="service-footer" data-fr="SARL LOUIS — Charron & environs" data-en="SARL LOUIS — Charron & surrounding area">SARL LOUIS — Charron &amp; environs</p>
-    </article>
+      <section class="accueil">
+        <h2 data-fr="Dépannage Informatique & Assistance Web" data-en="Computer Troubleshooting & Web Assistance">
+          Dépannage Informatique &amp; Assistance Web</h2>
 
-    <!-- Carte 2 : Booster Web & Mobile (149 €) -->
-    <article class="service-card">
-      <div class="service-card-header">
-        <h3 data-fr="Booster Web & Mobile" data-en="Web & Mobile Booster">Booster Web &amp; Mobile</h3>
-        <span class="service-price">149 € <small data-fr="forfait" data-en="flat rate">forfait</small></span>
-      </div>
-      <p class="service-subtitle" data-fr="Remise en état & Audit express" data-en="Cleanup & Express Audit">Remise en état &amp; Audit express</p>
-      <ul class="service-list">
-        <li data-fr="Audit rapide de votre présence web" data-en="Quick web presence audit">Audit rapide de votre présence web</li>
-        <li data-fr="Correction affichage mobile & bugs" data-en="Mobile display & bug fixes">Correction affichage mobile &amp; bugs</li>
-        <li data-fr="Réparation formulaire / réservation" data-en="Form / booking fix">Réparation formulaire / réservation</li>
-        <li data-fr="Conseils clairs pour la suite" data-en="Clear next-step advice">Conseils clairs pour la suite</li>
-      </ul>
-      <p class="service-footer" data-fr="SARL LOUIS — Charron & environs" data-en="SARL LOUIS — Charron & surrounding area">SARL LOUIS — Charron & environs</p>
-    </article>
-  </div>
-    <!-- Carte 3 : Offre Site Vitrine Artisan / Local -->
-    <article class="service-card">
-      <div class="service-card-header">
-        <h3 data-fr="Site Vitrine Artisan / Local" data-en="Artisan / Local Showcase Website">Site Vitrine Artisan / Local</h3>
-        <span class="service-price"><strong data-fr="A partir de 490 €" data-en="from 490 €">A partir de 490 €</strong></span>
-      </div>
-      <p class="service-subtitle" data-fr="Présence claire et prise de contact locale" data-en="Clear presence & local contact">Présence claire et prise de contact locale</p>
-      <ul class="service-list">
-        <li data-fr="Site vitrine clair, rapide et adapté mobile" data-en="Clear, fast and mobile-friendly showcase website">Site vitrine clair, rapide et adapté mobile</li>
-        <li data-fr="Nom de domaine inclus la 1re année" data-en="Domain name included for the first year">Nom de domaine inclus la 1re année</li>
-        <li data-fr="Présentation des prestations, réalisations et zone" data-en="Quick web presence audit">Présentation des prestations, réalisations et zone</li>
-        <li data-fr="Formulaire de contact, e-mail pro et mise en ligne" data-en="Contact form, professional email & online presence">Formulaire de contact, e-mail pro et mise en ligne</li>
-        <li data-fr="Bases du référencement local (Google et Maps)" data-en="Local SEO basics (Google & Maps)">Bases du référencement local (Google et Maps)</li>
-        <li data-fr="Option traduction multilingue disponible sur devis" data-en="Multilingual translation option available on request">Option traduction multilingue disponible sur devis</li>
-      </ul>
-      <p class="service-footer" data-fr="SARL LOUIS — Charron & environs" data-en="SARL LOUIS — Charron & surrounding area">SARL LOUIS — Charron & environs</p>
-    </article>
-  </div>
-  <br>
+        <div class="service-cards-row">
+          <!-- Carte 1 : Dépannage Informatique (79 €) -->
+          <article class="service-card">
+            <div class="service-card-header">
+              <h3 data-fr="Dépannage Informatique" data-en="Computer Troubleshooting">Dépannage Informatique</h3>
+              <span class="service-price">79 € <small data-fr="forfait" data-en="flat rate">forfait</small></span>
+            </div>
+            <p class="service-subtitle" data-fr="Remise au propre PC & Sauvegarde" data-en="PC Cleanup & Backup">Remise
+              au propre PC &amp; Sauvegarde</p>
+            <ul class="service-list">
+              <li data-fr="Diagnostic & nettoyage complet" data-en="Full diagnostic & cleanup">Diagnostic &amp;
+                nettoyage complet</li>
+              <li data-fr="Mises à jour & sécurité de base" data-en="Updates & basic security">Mises à jour &amp;
+                sécurité de base</li>
+              <li data-fr="Configuration sauvegarde fichiers" data-en="File backup setup">Configuration sauvegarde
+                fichiers</li>
+              <li data-fr="Déblocage mail / imprimante" data-en="Email / printer troubleshooting">Déblocage mail /
+                imprimante</li>
+            </ul>
+            <p class="service-footer" data-fr="SARL LOUIS — Charron & environs"
+              data-en="SARL LOUIS — Charron & surrounding area">SARL LOUIS — Charron &amp; environs</p>
+          </article>
 
-  <a href="#contact" class="ancre" data-fr="PRENDRE RENDEZ-VOUS" data-en="BOOK AN APPOINTMENT">PRENDRE RENDEZ-VOUS</a>
-</section>
-
-    <!-- SECTION VEDETTE : OFFRE E-COMMERCE -->
-    <section class="featured-offer">
-      <h2 data-fr="SOLUTION STAR : E-COMMERCE CLÉ EN MAIN" data-en="STAR OFFER: TURNKEY E-COMMERCE">SOLUTION STAR :
-        E-COMMERCE CLÉ EN MAIN</h2>
-      <div class="offer-card">
-        <div class="offer-details">
-          <span class="badge" data-fr="Sans abonnement mensuel" data-en="No monthly subscription">Sans abonnement
-            mensuel</span>
-          <h3 data-fr="Votre Boutique en Ligne Prête à Vendre" data-en="Your Online Store Ready to Sell">Votre Boutique
-            en Ligne Prête à Vendre</h3>
-          <p data-fr="Une solution complète, ultra-rapide et autonome pour vendre vos produits en ligne sans contraintes techniques."
-            data-en="A complete, ultra-fast, and autonomous solution to sell your products online effortlessly.">
-            Une solution complète, ultra-rapide et autonome pour vendre vos produits en ligne sans contraintes
-            techniques.
-          </p>
-          <ul>
-            <li data-fr="✔ Paiement sécurisé par carte bancaire (Stripe)"
-              data-en="✔ Secure credit card payment (Stripe)">✔ Paiement sécurisé par carte bancaire (Stripe)</li>
-            <li data-fr="✔ Espace administration autonome (Produits, Commandes, Stocks)"
-              data-en="✔ Independent admin panel (Products, Orders, Stock)">✔ Espace administration autonome (Produits,
-              Commandes, Stocks)</li>
-            <li data-fr="✔ Génération automatique des factures et reçus PDF"
-              data-en="✔ Automatic PDF invoices and receipts generation">✔ Génération automatique des factures et reçus
-              PDF</li>
-            <li data-fr="✔ Zéro frais récurrents de plateforme" data-en="✔ Zero recurring platform fees">✔ Zéro frais
-              récurrents de plateforme</li>
+          <!-- Carte 2 : Booster Web & Mobile (149 €) -->
+          <article class="service-card">
+            <div class="service-card-header">
+              <h3 data-fr="Booster Web & Mobile" data-en="Web & Mobile Booster">Booster Web &amp; Mobile</h3>
+              <span class="service-price">149 € <small data-fr="forfait" data-en="flat rate">forfait</small></span>
+            </div>
+            <p class="service-subtitle" data-fr="Remise en état & Audit express" data-en="Cleanup & Express Audit">
+              Remise en état &amp; Audit express</p>
+            <ul class="service-list">
+              <li data-fr="Audit rapide de votre présence web" data-en="Quick web presence audit">Audit rapide de votre
+                présence web</li>
+              <li data-fr="Correction affichage mobile & bugs" data-en="Mobile display & bug fixes">Correction affichage
+                mobile &amp; bugs</li>
+              <li data-fr="Réparation formulaire / réservation" data-en="Form / booking fix">Réparation formulaire /
+                réservation</li>
+              <li data-fr="Conseils clairs pour la suite" data-en="Clear next-step advice">Conseils clairs pour la suite
+              </li>
+            </ul>
+            <p class="service-footer" data-fr="SARL LOUIS — Charron & environs"
+              data-en="SARL LOUIS — Charron & surrounding area">SARL LOUIS — Charron & environs</p>
+          </article>
+        </div>
+        <!-- Carte 3 : Offre Site Vitrine Artisan / Local -->
+        <article class="service-card">
+          <div class="service-card-header">
+            <h3 data-fr="Site Vitrine Artisan / Local" data-en="Artisan / Local Showcase Website">Site Vitrine Artisan /
+              Local</h3>
+            <span class="service-price"><strong data-fr="A partir de 490 €" data-en="from 490 €">A partir de 490
+                €</strong></span>
+          </div>
+          <p class="service-subtitle" data-fr="Présence claire et prise de contact locale"
+            data-en="Clear presence & local contact">Présence claire et prise de contact locale</p>
+          <ul class="service-list">
+            <li data-fr="Site vitrine clair, rapide et adapté mobile"
+              data-en="Clear, fast and mobile-friendly showcase website">Site vitrine clair, rapide et adapté mobile
+            </li>
+            <li data-fr="Nom de domaine inclus la 1re année" data-en="Domain name included for the first year">Nom de
+              domaine inclus la 1re année</li>
+            <li data-fr="Présentation des prestations, réalisations et zone" data-en="Quick web presence audit">
+              Présentation des prestations, réalisations et zone</li>
+            <li data-fr="Formulaire de contact, e-mail pro et mise en ligne"
+              data-en="Contact form, professional email & online presence">Formulaire de contact, e-mail pro et mise en
+              ligne</li>
+            <li data-fr="Bases du référencement local (Google et Maps)" data-en="Local SEO basics (Google & Maps)">Bases
+              du référencement local (Google et Maps)</li>
+            <li data-fr="Option traduction multilingue disponible sur devis"
+              data-en="Multilingual translation option available on request">Option traduction multilingue disponible
+              sur devis</li>
           </ul>
-          <div class="offer-actions">
-            <a href="https://boutique.benjaminlouis.eu" target="_blank" class="ancre demo-btn"
-              data-fr="TESTER LA BOUTIQUE DÉMO" data-en="TEST THE DEMO STORE">TESTER LA BOUTIQUE DÉMO</a>
-            <a href="https://benjaminlouis.eu/solution.php" class="ancre" data-fr="COMMANDER CETTE SOLUTION" data-en="ORDER THIS SOLUTION">COMMANDER
-              CETTE SOLUTION</a>
+          <p class="service-footer" data-fr="SARL LOUIS — Charron & environs"
+            data-en="SARL LOUIS — Charron & surrounding area">SARL LOUIS — Charron & environs</p>
+        </article>
+        </div>
+        <br>
+
+        <a href="#contact" class="ancre" data-fr="PRENDRE RENDEZ-VOUS" data-en="BOOK AN APPOINTMENT">PRENDRE
+          RENDEZ-VOUS</a>
+      </section>
+
+      <!-- SECTION VEDETTE : OFFRE E-COMMERCE -->
+      <section class="featured-offer">
+        <h2 data-fr="SOLUTION STAR : E-COMMERCE CLÉ EN MAIN" data-en="STAR OFFER: TURNKEY E-COMMERCE">SOLUTION STAR :
+          E-COMMERCE CLÉ EN MAIN</h2>
+        <div class="offer-card">
+          <div class="offer-details">
+            <span class="badge" data-fr="Sans abonnement mensuel" data-en="No monthly subscription">Sans abonnement
+              mensuel</span>
+            <h3 data-fr="Votre Boutique en Ligne Prête à Vendre" data-en="Your Online Store Ready to Sell">Votre
+              Boutique
+              en Ligne Prête à Vendre</h3>
+            <p data-fr="Une solution complète, ultra-rapide et autonome pour vendre vos produits en ligne sans contraintes techniques."
+              data-en="A complete, ultra-fast, and autonomous solution to sell your products online effortlessly.">
+              Une solution complète, ultra-rapide et autonome pour vendre vos produits en ligne sans contraintes
+              techniques.
+            </p>
+            <ul>
+              <li data-fr="✔ Paiement sécurisé par carte bancaire (Stripe)"
+                data-en="✔ Secure credit card payment (Stripe)">✔ Paiement sécurisé par carte bancaire (Stripe)</li>
+              <li data-fr="✔ Espace administration autonome (Produits, Commandes, Stocks)"
+                data-en="✔ Independent admin panel (Products, Orders, Stock)">✔ Espace administration autonome
+                (Produits,
+                Commandes, Stocks)</li>
+              <li data-fr="✔ Génération automatique des factures et reçus PDF"
+                data-en="✔ Automatic PDF invoices and receipts generation">✔ Génération automatique des factures et
+                reçus
+                PDF</li>
+              <li data-fr="✔ Zéro frais récurrents de plateforme" data-en="✔ Zero recurring platform fees">✔ Zéro frais
+                récurrents de plateforme</li>
+            </ul>
+            <div class="offer-actions">
+              <a href="https://boutique.benjaminlouis.eu" target="_blank" class="ancre demo-btn"
+                data-fr="TESTER LA BOUTIQUE DÉMO" data-en="TEST THE DEMO STORE">TESTER LA BOUTIQUE DÉMO</a>
+              <a href="https://benjaminlouis.eu/solution.php" class="ancre" data-fr="COMMANDER CETTE SOLUTION"
+                data-en="ORDER THIS SOLUTION">COMMANDER
+                CETTE SOLUTION</a>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- TECHNOLOGIES -->
-    <section class="getStart">
-      <h2 data-fr="COMPÉTENCES & STACK TECHNIQUE" data-en="SKILLS & TECHNICAL STACK">COMPÉTENCES & STACK TECHNIQUE</h2>
-    </section>
+      <!-- TECHNOLOGIES -->
+      <section class="getStart">
+        <h2 data-fr="COMPÉTENCES & STACK TECHNIQUE" data-en="SKILLS & TECHNICAL STACK">COMPÉTENCES & STACK TECHNIQUE
+        </h2>
+      </section>
 
-    <section class="outils">
-      <p data-fr="Langages & Frameworks" data-en="Languages & Frameworks">Langages & Frameworks</p>
-      <div class="container6">
-        <img src="images/html5.png" alt="HTML5">
-        <img src="images/css3.png" alt="CSS3">
-        <img src="images/javascript.png" alt="Javascript">
-        <img src="images/php.png" alt="PHP">
-        <img src="images/mysql.png" alt="MySQL">
-        <img src="images/symfony1.png" alt="Symfony">
-        <img src="images/bootstrap.png" alt="Bootstrap">
-      </div>
-
-      <p data-fr="Outils & Environnement" data-en="Tools & Environment">Outils & Environnement</p>
-      <div class="container6">
-        <img src="images/vscode.png" alt="VS Code">
-        <img src="images/laragon.png" alt="Laragon">
-        <img src="images/teams.png" alt="Teams">
-        <img src="images/trello.png" alt="Trello">
-        <img src="images/figma.png" alt="Figma">
-        <img src="images/merise1.png" alt="Merise">
-        <img src="images/git.png" alt="Git">
-        <img src="images/github1.png" alt="Github">
-        <img src="images/o2switch.png" alt="o2switch">
-      </div>
-    </section>
-
-    <!-- FORMULAIRE DE CONTACT -->
-    <section id="contact" class="section-contact">
-      <h2 data-fr="Parlons de votre projet" data-en="Let's discuss your project">Parlons de votre projet</h2>
-      <form method="post" action="mail.php">
-        <div class="form-nom-email">
-          <div class="form-column">
-            <label for="nom" data-fr="Votre nom" data-en="Your name">Votre nom</label>
-            <input type="text" name="nom" id="nom" required pattern="^[A-Za-z '-]+$" required maxlength="30">
-          </div>
-          <div class="form-column">
-            <label for="email" data-fr="Votre email" data-en="Your email">Votre email</label>
-            <input type="email" name="email" id="email" required>
-          </div>
+      <section class="outils">
+        <p data-fr="Langages & Frameworks" data-en="Languages & Frameworks">Langages & Frameworks</p>
+        <div class="container6">
+          <img src="images/html5.png" alt="HTML5">
+          <img src="images/css3.png" alt="CSS3">
+          <img src="images/javascript.png" alt="Javascript">
+          <img src="images/php.png" alt="PHP">
+          <img src="images/mysql.png" alt="MySQL">
+          <img src="images/symfony1.png" alt="Symfony">
+          <img src="images/bootstrap.png" alt="Bootstrap">
         </div>
-        <label for="mess" data-fr="Votre message" data-en="Your message">Votre message</label><br>
-        <textarea name="message" id="mess" rows="5" required maxlength="1000"></textarea>
-        <input type="submit" value="ENVOYER" class="ancre" id="submit-btn">
-      </form>
-    </section>
 
-    <footer style="text-align: center; margin-top: 40px; margin-bottom: 20px; padding-top: 20px; border-top: 1px solid #e2e8f0; font-size: 0.85rem; color: #718096;">
-      <!--<div style="margin-bottom: 10px;">
+        <p data-fr="Outils & Environnement" data-en="Tools & Environment">Outils & Environnement</p>
+        <div class="container6">
+          <img src="images/vscode.png" alt="VS Code">
+          <img src="images/laragon.png" alt="Laragon">
+          <img src="images/teams.png" alt="Teams">
+          <img src="images/trello.png" alt="Trello">
+          <img src="images/figma.png" alt="Figma">
+          <img src="images/merise1.png" alt="Merise">
+          <img src="images/git.png" alt="Git">
+          <img src="images/github1.png" alt="Github">
+          <img src="images/o2switch.png" alt="o2switch">
+        </div>
+      </section>
+
+      <!-- FORMULAIRE DE CONTACT -->
+      <section id="contact" class="section-contact">
+        <h2 data-fr="Parlons de votre projet" data-en="Let's discuss your project">Parlons de votre projet</h2>
+        <form method="post" action="mail.php">
+          <div class="form-nom-email">
+            <div class="form-column">
+              <label for="nom" data-fr="Votre nom" data-en="Your name">Votre nom</label>
+              <input type="text" name="nom" id="nom" required pattern="^[A-Za-z '-]+$" required maxlength="30">
+            </div>
+            <div class="form-column">
+              <label for="email" data-fr="Votre email" data-en="Your email">Votre email</label>
+              <input type="email" name="email" id="email" required>
+            </div>
+          </div>
+          <label for="mess" data-fr="Votre message" data-en="Your message">Votre message</label><br>
+          <textarea name="message" id="mess" rows="5" required maxlength="1000"></textarea>
+          <input type="submit" value="ENVOYER" class="ancre" id="submit-btn">
+        </form>
+      </section>
+
+      <footer
+        style="text-align: center; margin-top: 40px; margin-bottom: 20px; padding-top: 20px; border-top: 1px solid #e2e8f0; font-size: 0.85rem; color: #718096;">
+        <!--<div style="margin-bottom: 10px;">
           <a href="#" style="color: #4a5568; margin: 0 5px;"><i class="fab fa-facebook"></i></a>
           <a href="#" style="color: #4a5568; margin: 0 5px;"><i class="fab fa-youtube"></i></a>
       </div>-->
-      <div>
-          <a href="https://benjaminlouis.eu/mentions.php" data-fr="Mentions légales"
-                data-en="Legal notices" style="color: #4a5568; text-decoration: none; margin: 0 10px;">Mentions Légales</a> |
-          <a href="https://benjaminlouis.eu/cgv.php" data-fr="Conditions Générales de Ventes" data-en="General Terms and Conditions" style="color: #4a5568; text-decoration: none; margin: 0 10px;">Conditions Générales de Vente</a>
-      </div>
+        <div>
+          <a href="https://benjaminlouis.eu/mentions.php" data-fr="Mentions légales" data-en="Legal notices"
+            style="color: #4a5568; text-decoration: none; margin: 0 10px;">Mentions Légales</a> |
+          <a href="https://benjaminlouis.eu/cgv.php" data-fr="Conditions Générales de Ventes"
+            data-en="General Terms and Conditions"
+            style="color: #4a5568; text-decoration: none; margin: 0 10px;">Conditions Générales de Vente</a>
+        </div>
 
-    </footer>
+      </footer>
 
-    <!--<div id="info">
-      <div class="pied">
-        <figure>
-          <a href="https://benjaminlouis.eu/index.html"><img class="size" src="images/logoBenjaminLouis.png" alt="Logo Benjamin Louis"></a>
-        </figure>
-        <div class="reseaux">
-          <a href="https://www.linkedin.com/in/benjamin-louis-a7965519b" target="_blank"><img class="ico"
-              src="images/linkedin.jpg" alt="LinkedIn"></a>
-          <a href="https://www.github.com/BenjaminLOUIS84" target="_blank"><img class="ico" src="images/github.jpg"
-              alt="GitHub"></a>
+      <div id="info">
+        <div class="pied">
+          <figure>
+            <a href="https://benjaminlouis.eu/index.html"><img class="size" src="images/logoBenjaminLouis.png"
+                alt="Logo Benjamin Louis"></a>
+          </figure>
+          <div class="reseaux">
+            <a href="https://www.linkedin.com/in/benjamin-louis-a7965519b" target="_blank"
+              rel="noopener noreferrer"><img class="ico" src="images/linkedin.jpg" alt="LinkedIn"></a>
+            <a href="https://www.github.com/BenjaminLOUIS84" target="_blank" rel="noopener noreferrer"><img class="ico"
+                src="images/github.jpg" alt="GitHub"></a>
+          </div>
         </div>
       </div>
-    </div>-->
 
   </main>
 
-  <script src="js/script.js"></script>
+  <!--<script>
+    let currentLang = 'fr';
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'fr' ? 'en' : 'fr';
+      const langBtn = document.getElementById('lang-btn');
+
+      if (langBtn) {
+        langBtn.textContent = currentLang === 'fr' ? '🇬🇧 EN' : '🇫🇷 FR';
+      }
+
+      // Met à jour tous les éléments contenant data-fr et data-en
+      document.querySelectorAll('[data-fr][data-en]').forEach(el => {
+        el.textContent = el.getAttribute(`data-${currentLang}`);
+      });
+
+      // Gestion spécifique pour la valeur du bouton d'envoi du formulaire
+      const submitBtn = document.getElementById('submit-btn');
+      if (submitBtn) {
+        submitBtn.value = currentLang === 'fr' ? 'ENVOYER' : 'SEND';
+      }
+    }
+  </script>-->
+  <script src="https://benjaminlouis.eu/js/script.js"></script>
+
+  <script>
+    let currentLang = localStorage.getItem('lang') || 'fr';
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('lang', lang);
+      document.documentElement.lang = lang;
+
+      const langBtn = document.getElementById('lang-btn');
+      if (langBtn) {
+        langBtn.textContent = lang === 'fr' ? '🇬🇧 EN' : '🇫🇷 FR';
+      }
+
+      document.querySelectorAll('[data-fr][data-en]').forEach((el) => {
+        el.textContent = el.getAttribute(`data-${lang}`);
+      });
+    }
+
+    function toggleLanguage() {
+      applyLanguage(currentLang === 'fr' ? 'en' : 'fr');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      applyLanguage(currentLang);
+    });
+  </script>
 </body>
 
 </html>

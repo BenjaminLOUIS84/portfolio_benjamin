@@ -32,11 +32,7 @@ require_once __DIR__ . '/config.php';
       
       "founder": {
         "@type": "Person",
-        "name": "Benjamin Louis",
-        "sameAs": [
-          "https://www.linkedin.com/in/benjamin-louis-a7965519b",
-          "https://github.com/BenjaminLOUIS84"
-        ]
+        "name": "Benjamin Louis"
       },
         "offers": {
             "@type": "Offer",
@@ -184,20 +180,7 @@ require_once __DIR__ . '/config.php';
             <a href="https://benjaminlouis.eu/cgv.php" data-fr="Conditions Générales de Ventes" data-en="General Terms and Conditions" style="color: #4a5568; text-decoration: none; margin: 0 5px;">Conditions Générales de Vente</a>
         </div>
     </footer>
-    <div id="info">
-        <div class="pied">
-          <figure>
-            <a href="https://benjaminlouis.eu/index.html"><img class="size" src="images/logoBenjaminLouis.png"
-                alt="Logo Benjamin Louis"></a>
-          </figure>
-          <div class="reseaux">
-            <a href="https://www.linkedin.com/in/benjamin-louis-a7965519b" target="_blank"
-              rel="noopener noreferrer"><img class="ico" src="images/linkedin.jpg" alt="LinkedIn"></a>
-            <a href="https://www.github.com/BenjaminLOUIS84" target="_blank" rel="noopener noreferrer"><img class="ico"
-                src="images/github.jpg" alt="GitHub"></a>
-          </div>
-        </div>
-      </div>
+    
 
 </div>
 <script>

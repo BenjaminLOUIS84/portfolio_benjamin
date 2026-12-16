@@ -297,126 +297,126 @@ figcaption {
 }
 
 .service-cards-row {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: stretch;
-  gap: 24px;
-  width: 100%;
-  max-width: 920px;
-  margin: 24px auto;
-  padding: 0 16px;
-  box-sizing: border-box;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: stretch;
+    gap: 24px;
+    width: 100%;
+    max-width: 920px;
+    margin: 24px auto;
+    padding: 0 16px;
+    box-sizing: border-box;
 }
 
 .service-card {
-  flex: 1 1 0;
-  min-width: 280px;
-  max-width: 430px;
-  background: #ffffff;
-  color: #162238;
-  border-radius: 14px;
-  padding: 22px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  text-align: left;
-  box-sizing: border-box;
+    flex: 1 1 0;
+    min-width: 280px;
+    max-width: 430px;
+    background: #ffffff;
+    color: #162238;
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: left;
+    box-sizing: border-box;
 }
 
 .service-card-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  border-bottom: 1px solid #e5e9f0;
-  padding-bottom: 12px;
-  margin-bottom: 12px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid #e5e9f0;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
 }
 
 .service-card-header h3 {
-  margin: 0;
-  font-size: 1.15rem;
-  line-height: 1.3;
-  color: #162238;
+    margin: 0;
+    font-size: 1.15rem;
+    line-height: 1.3;
+    color: #162238;
 }
 
 .service-price {
-  flex-shrink: 0;
-  background: #0f766e;
-  color: #ffffff;
-  font-weight: 700;
-  font-size: 1rem;
-  padding: 6px 12px;
-  border-radius: 999px;
-  text-align: center;
-  line-height: 1.15;
+    flex-shrink: 0;
+    background: #0f766e;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 6px 12px;
+    border-radius: 999px;
+    text-align: center;
+    line-height: 1.15;
 }
 
 .service-price small {
-  display: block;
-  font-size: 0.7rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
 }
 
 .service-subtitle {
-  margin: 0 0 12px;
-  font-weight: 600;
-  font-size: 0.95rem;
-  color: #0f766e;
+    margin: 0 0 12px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #0f766e;
 }
 
 .service-list {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 16px;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 16px;
 }
 
 .service-list li {
-  position: relative;
-  padding-left: 20px;
-  margin-bottom: 8px;
-  font-size: 0.92rem;
-  line-height: 1.4;
-  color: #2b3a55;
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 8px;
+    font-size: 0.92rem;
+    line-height: 1.4;
+    color: #2b3a55;
 }
 
 .service-list li::before {
-  content: "✓";
-  position: absolute;
-  left: 0;
-  color: #0f766e;
-  font-weight: 700;
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #0f766e;
+    font-weight: 700;
 }
 
 .service-footer {
-  margin: 0;
-  padding-top: 10px;
-  border-top: 1px dashed #d6dde8;
-  font-size: 0.82rem;
-  color: #52607a;
-  text-align: center;
+    margin: 0;
+    padding-top: 10px;
+    border-top: 1px dashed #d6dde8;
+    font-size: 0.82rem;
+    color: #52607a;
+    text-align: center;
 }
 
 /* Passage en colonne sur mobile pour éviter l'écrasement */
 @media (max-width: 720px) {
-  .service-cards-row {
-    flex-direction: column;
-    align-items: center;
-  }
+    .service-cards-row {
+        flex-direction: column;
+        align-items: center;
+    }
 
-  .service-card {
-    width: 100%;
-    max-width: 420px;
-  }
+    .service-card {
+        width: 100%;
+        max-width: 420px;
+    }
 }
 
 .illustration {
     width: 100%;
-     padding: 10px;
+    padding: 10px;
 }
 
 .accueil figure {
@@ -548,7 +548,9 @@ figcaption {
     text-align: center;
 }
 
-.blocProjet {
+/* ------------------------------CORRECTIFS----------------------------- */
+
+/* .blocProjet {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -556,25 +558,64 @@ figcaption {
     text-align: left;
     margin-top: 20px;
     margin-bottom: 20px;
+} */
+
+.blocProjet {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: left;
+    margin: 20px auto;
+    padding: 0 16px;
+    width: 100%;
+    max-width: 720px;
+    box-sizing: border-box;
+    /* évite des images géantes sur grand écran PC */
+}
+
+.lien-conteneur-photo {
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: 16 / 9;
+    /* même ratio pour toutes les images */
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+    /* ombre plus douce et homogène */
+}
+
+.lien-conteneur-photo figure {
+    margin: 0;
+    width: 100%;
+    height: 100%;
 }
 
 .photo {
     width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* remplit le cadre sans déformer */
+    object-position: top;
+    /* garde le haut des sites visible */
     filter: grayscale(0%);
-    /* border: 1px solid black; */
-    box-shadow: 5px 10px 10px rgb(0, 0, 0);
+    display: block;
 }
 
-.photoCM2C{
-        width: 50%;
-    }
+/* .photo {
+    width: 100%;
+    filter: grayscale(0%);
+    box-shadow: 5px 10px 10px rgb(0, 0, 0);
+} */
 
 
 /*  Pour créer un effet d'assombrissement avec informations sur les photos*/
 
-.lien-conteneur-photo {
+/* .lien-conteneur-photo {
     position: relative;
-}
+} */
 
 .photo-hover {
     position: absolute;
@@ -602,6 +643,12 @@ figcaption {
     margin: auto;
     font-size: larger;
 }
+
+.photoCM2C {
+    width: 50%;
+}
+
+
 
 /*Pour activer l'effet au passage de la souris*/
 .lien-conteneur-photo:hover .photo-hover {
@@ -789,120 +836,120 @@ input[type='submit'] {
 
 /* --- Correctifs Page d'Accueil & Mobile --- */
 .burger-img {
-  width: 32px !important;
-  height: auto !important;
-  max-width: 32px !important;
-  display: block;
+    width: 32px !important;
+    height: auto !important;
+    max-width: 32px !important;
+    display: block;
 }
 
 .site-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
 }
 
 .boutique-intro {
-  text-align: center;
-  margin: 30px 15px 20px;
+    text-align: center;
+    margin: 30px 15px 20px;
 }
 
 .boutique-intro h1 {
-  font-size: 1.8rem;
-  color: #2b3a4a;
-  margin-bottom: 10px;
+    font-size: 1.8rem;
+    color: #2b3a4a;
+    margin-bottom: 10px;
 }
 
 .boutique-intro .subtitle {
-  font-size: 1.1rem;
-  color: #4a5568;
+    font-size: 1.1rem;
+    color: #4a5568;
 }
 
 /* Carte du formulaire */
 .commande-card {
-  max-width: 500px;
-  margin: 0 auto 40px;
-  padding: 25px;
-  background: #ffffff !important;
-  border-radius: 10px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  box-sizing: border-box;
+    max-width: 500px;
+    margin: 0 auto 40px;
+    padding: 25px;
+    background: #ffffff !important;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
 }
 
 .commande-card h2 {
-  color: #1a202c !important;
-  text-align: center;
-  margin-bottom: 20px;
-  font-size: 1.4rem;
+    color: #1a202c !important;
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 1.4rem;
 }
 
 .commande-form .form-group {
-  margin-bottom: 15px;
-  text-align: left;
+    margin-bottom: 15px;
+    text-align: left;
 }
 
 .commande-form label {
-  display: block;
-  color: #2d3748 !important;
-  font-weight: 600;
-  font-size: 0.9rem;
-  margin-bottom: 5px;
+    display: block;
+    color: #2d3748 !important;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 5px;
 }
 
 .commande-form input[type="text"],
 .commande-form input[type="email"] {
-  width: 100% !important;
-  padding: 10px 12px !important;
-  background-color: #f8fafc !important;
-  border: 1px solid #cbd5e1 !important;
-  color: #0f172a !important;
-  border-radius: 6px !important;
-  font-size: 0.95rem !important;
-  box-sizing: border-box !important;
+    width: 100% !important;
+    padding: 10px 12px !important;
+    background-color: #f8fafc !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #0f172a !important;
+    border-radius: 6px !important;
+    font-size: 0.95rem !important;
+    box-sizing: border-box !important;
 }
 
 .commande-form input::placeholder {
-  color: #94a3b8 !important;
+    color: #94a3b8 !important;
 }
 
 .checkbox-label {
-  display: flex !important;
-  align-items: flex-start !important;
-  gap: 10px !important;
-  color: #334155 !important;
-  font-size: 0.85rem !important;
-  line-height: 1.4 !important;
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+    color: #334155 !important;
+    font-size: 0.85rem !important;
+    line-height: 1.4 !important;
 }
 
 .checkbox-label input[type="checkbox"] {
-  margin-top: 2px !important;
-  width: 16px !important;
-  height: 16px !important;
-  flex-shrink: 0;
+    margin-top: 2px !important;
+    width: 16px !important;
+    height: 16px !important;
+    flex-shrink: 0;
 }
 
 .btn-submit {
-  width: 100% !important;
-  padding: 12px !important;
-  background-color: #2563eb !important;
-  color: #ffffff !important;
-  border: none !important;
-  border-radius: 6px !important;
-  font-weight: bold !important;
-  font-size: 1rem !important;
-  cursor: pointer !important;
-  margin-top: 15px !important;
+    width: 100% !important;
+    padding: 12px !important;
+    background-color: #2563eb !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 6px !important;
+    font-weight: bold !important;
+    font-size: 1rem !important;
+    cursor: pointer !important;
+    margin-top: 15px !important;
 }
 
 .btn-submit:hover {
-  background-color: #1d4ed8 !important;
+    background-color: #1d4ed8 !important;
 }
 
 @media (max-width: 600px) {
-  .commande-card {
-    margin: 0 15px 30px;
-    padding: 20px 15px;
-  }
+    .commande-card {
+        margin: 0 15px 30px;
+        padding: 20px 15px;
+    }
 }
 
 
@@ -1265,7 +1312,7 @@ input[type='submit'] {
         width: 35%;
     }
 
-    .photoCM2C{
+    .photoCM2C {
         width: 100%;
     }
 
@@ -1294,95 +1341,95 @@ input[type='submit'] {
     }
 
     @media (max-width: 720px) {
-  .accueil .service-cards-row {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 18px;
-    width: 100%;
-    padding: 0 14px;
-    margin: 20px auto;
-  }
+        .accueil .service-cards-row {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+            width: 100%;
+            padding: 0 14px;
+            margin: 20px auto;
+        }
 
-  .accueil .service-card {
-    background: #ffffff;
-    color: #162238;
-    width: 100%;
-    max-width: 390px;
-    min-width: 0;
-    border-radius: 14px;
-    padding: 18px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-    text-align: left;
-  }
+        .accueil .service-card {
+            background: #ffffff;
+            color: #162238;
+            width: 100%;
+            max-width: 390px;
+            min-width: 0;
+            border-radius: 14px;
+            padding: 18px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+            text-align: left;
+        }
 
-  .accueil .service-card-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    border-bottom: 1px solid #e5e9f0;
-    padding-bottom: 10px;
-    margin-bottom: 10px;
-  }
+        .accueil .service-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            border-bottom: 1px solid #e5e9f0;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
 
-  .accueil .service-card-header h3 {
-    color: #162238;
-    font-size: 1.05rem;
-    margin: 0;
-    text-align: left;
-  }
+        .accueil .service-card-header h3 {
+            color: #162238;
+            font-size: 1.05rem;
+            margin: 0;
+            text-align: left;
+        }
 
-  .accueil .service-price {
-    background: #0f766e;
-    color: #ffffff;
-    padding: 6px 10px;
-    border-radius: 10px;
-    font-size: 0.92rem;
-    flex-shrink: 0;
-  }
+        .accueil .service-price {
+            background: #0f766e;
+            color: #ffffff;
+            padding: 6px 10px;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            flex-shrink: 0;
+        }
 
-  .accueil .service-subtitle {
-    color: #0f766e;
-    font-size: 0.9rem;
-    margin: 0 0 10px;
-    text-align: left;
-  }
+        .accueil .service-subtitle {
+            color: #0f766e;
+            font-size: 0.9rem;
+            margin: 0 0 10px;
+            text-align: left;
+        }
 
-  .accueil .service-list {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 14px;
-  }
+        .accueil .service-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 14px;
+        }
 
-  .accueil .service-list li {
-    position: relative;
-    padding-left: 20px;
-    margin-bottom: 7px;
-    color: #2b3a55;
-    font-size: 0.88rem;
-    line-height: 1.35;
-    text-align: left;
-  }
+        .accueil .service-list li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 7px;
+            color: #2b3a55;
+            font-size: 0.88rem;
+            line-height: 1.35;
+            text-align: left;
+        }
 
-  .accueil .service-list li::before {
-    content: "✓";
-    position: absolute;
-    left: 0;
-    top: 0;
-    color: #0f766e;
-    font-weight: 700;
-  }
+        .accueil .service-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: #0f766e;
+            font-weight: 700;
+        }
 
-  .accueil .service-footer {
-    color: #52607a;
-    border-top: 1px dashed #d6dde8;
-    padding-top: 8px;
-    margin: 0;
-    font-size: 0.8rem;
-    text-align: center;
-  }
-}
+        .accueil .service-footer {
+            color: #52607a;
+            border-top: 1px dashed #d6dde8;
+            padding-top: 8px;
+            margin: 0;
+            font-size: 0.8rem;
+            text-align: center;
+        }
+    }
 
 
 }

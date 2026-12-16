@@ -550,16 +550,6 @@ figcaption {
 
 /* ------------------------------CORRECTIFS----------------------------- */
 
-/* .blocProjet {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: left;
-    margin-top: 20px;
-    margin-bottom: 20px;
-} */
-
 .blocProjet {
     display: flex;
     flex-direction: column;
@@ -604,19 +594,6 @@ figcaption {
     display: block;
 }
 
-/* .photo {
-    width: 100%;
-    filter: grayscale(0%);
-    box-shadow: 5px 10px 10px rgb(0, 0, 0);
-} */
-
-
-/*  Pour créer un effet d'assombrissement avec informations sur les photos*/
-
-/* .lien-conteneur-photo {
-    position: relative;
-} */
-
 .photo-hover {
     position: absolute;
     top: 10px;
@@ -647,8 +624,6 @@ figcaption {
 .photoCM2C {
     width: 50%;
 }
-
-
 
 /*Pour activer l'effet au passage de la souris*/
 .lien-conteneur-photo:hover .photo-hover {

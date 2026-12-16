@@ -617,10 +617,10 @@ figcaption {
     font-size: 0.95rem;
     line-height: 1.5;
     color: #333;
-    margin-top: 12px;
-    text-align: center;
+    margin-top: 20px;
+    text-align: justify;
     max-width: 680px;
-    margin: 12px auto 0;
+    margin: 20px auto 0;
 }
 
 

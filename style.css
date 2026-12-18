@@ -1307,9 +1307,9 @@ input[type='submit'] {
     .reseaux {
         padding-top: 0px;
         padding-bottom: 0px;
-        width: 50%;
+        width: 70%;
         margin-right: 0px;
-        gap: 15px;
+        gap: 0px;
     }
 
     .text3 {

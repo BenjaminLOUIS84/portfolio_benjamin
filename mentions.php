@@ -82,7 +82,7 @@
 
             <h2 id="title14" data-fr="Le Site Web" data-en="The Web Site">Le Site Web</h2>
 
-            <a href="<?= DEV_SITE ?>" target="_blank" rel="noopener"><img class="icoDS" src="images/photoBenjaminLouis.png" alt="Lien vers le site de <?= DEV_NAME ?>" title="Site Web de <?= DEV_NAME ?>"></a>
+            <a href="<?= DEV_SITE ?>" target="_blank" rel="noopener"><img class="photoGlace" src="images/photoBenjaminLouis.png" alt="Lien vers le site de <?= DEV_NAME ?>" title="Site Web de <?= DEV_NAME ?>"></a>
             <p id="title5.4" data-fr="Ce Site Web a été réalisé par <?= DEV_NAME ?> (<?= DEV_COMPANY ?>) et est hébergé par <?= HOST_NAME ?>." data-en="This website was created by <?= DEV_NAME ?> (<?= DEV_COMPANY ?>) and is hosted by <?= HOST_NAME ?>.">
                 Ce Site Web a été réalisé par <?= DEV_NAME ?> (<?= DEV_COMPANY ?>) et est hébergé par <?= HOST_NAME ?>.
             </p>

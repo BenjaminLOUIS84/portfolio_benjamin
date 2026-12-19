@@ -167,34 +167,13 @@
                     </div>
                 </div>
             </footer>
-             <script>
-        let currentLang = 'fr';
-
-        function toggleLanguage() {
-            currentLang = currentLang === 'fr' ? 'en' : 'fr';
-            const langBtn = document.getElementById('lang-btn');
-
-            if (langBtn) {
-                langBtn.textContent = currentLang === 'fr' ? '🇬🇧 EN' : '🇫🇷 FR';
-            }
-
-            // Met à jour tous les éléments contenant data-fr et data-en
-            document.querySelectorAll('[data-fr][data-en]').forEach(el => {
-                el.textContent = el.getAttribute(`data-${currentLang}`);
-            });
-
-            // Gestion spécifique pour la valeur du bouton d'envoi du formulaire
-            const submitBtn = document.getElementById('submit-btn');
-            if (submitBtn) {
-                submitBtn.value = currentLang === 'fr' ? 'ENVOYER' : 'SEND';
-            }
-        }
-    </script>
+             
         </section>
 
     </main>
 
-    <script src="js/script.js"></script>
+   <script src="https://benjaminlouis.eu/js/script.js"></script>
+<script src="https://benjaminlouis.eu/js/lang.js"></script>
 
 </body>
 

@@ -183,33 +183,9 @@ require_once __DIR__ . '/config.php';
     
 
 </div>
-<script>
-    let currentLang = localStorage.getItem('lang') || 'fr';
+<script src="https://benjaminlouis.eu/js/script.js"></script>
+<script src="https://benjaminlouis.eu/js/lang.js"></script>
 
-    function applyLanguage(lang) {
-      currentLang = lang;
-      localStorage.setItem('lang', lang);
-      document.documentElement.lang = lang;
-
-      const langBtn = document.getElementById('lang-btn');
-      if (langBtn) {
-        langBtn.textContent = lang === 'fr' ? '🇬🇧 EN' : '🇫🇷 FR';
-      }
-
-      document.querySelectorAll('[data-fr][data-en]').forEach((el) => {
-        el.textContent = el.getAttribute(`data-${lang}`);
-      });
-    }
-
-    function toggleLanguage() {
-      applyLanguage(currentLang === 'fr' ? 'en' : 'fr');
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      applyLanguage(currentLang);
-    });
-  </script>
-  <script src="https://benjaminlouis.eu/js/script.js"></script>
 <script>
     function updateTotal() {
         var chk = document.getElementById('opt_multilingue');

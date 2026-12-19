@@ -784,6 +784,16 @@ input[type='submit'] {
     width: 50%;
 }
 
+.icoDS {
+  display: block;
+  width: 120px;        /* Ajuste entre 96px et 160px selon ton goût */
+  max-width: 100%;
+  height: auto;
+  margin: 12px 0;
+  border-radius: 12px; /* Optionnel : arrondit légèrement le portrait */
+  object-fit: cover;
+}
+
 /* CORRECTIF PAGE MENU BURGER MOBILE */
 .body-menu {
     background: var(--color-primary);
@@ -1301,6 +1311,8 @@ input[type='submit'] {
     .photoCM2C {
         width: 100%;
     }
+
+
 
     /*////////////////////////////FOOTER///////////////////////////*/
 

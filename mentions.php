@@ -150,9 +150,9 @@
                 En cas de litige non résolu de manière amiable, le consommateur peut recourir gratuitement au service de médiation auquel adhère l'entreprise : <strong><?= MEDIATOR_NAME ?></strong> (<a href="<?= MEDIATOR_URL ?>" target="_blank" rel="noopener"><?= MEDIATOR_URL ?></a>).
             </p><br>
 
-            <a href="https://www.cm2c.net/" target="_blank" class="lien-conteneur-photo" rel="noopener noreferrer">
+            <a href="https://www.cm2c.net/" target="_blank" rel="noopener noreferrer" class="lien-conteneur-photo">
                 <figure>
-                    <img class="photoCM2C" src="images/cm2c.jpg" alt="Démo Solution E-commerce">
+                    <img class="photoCM2C" src="images/cm2c.jpg" alt="Logo du Centre de Médiation et de la Consommation" title="Logo du Centre de Médiation et de la Consommation">
                 </figure>
             </a>
             <br>

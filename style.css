@@ -1326,9 +1326,23 @@ input[type='submit'] {
         width: 35%;
     }
 
+    /* --------------------CORRECTIFS-------------------- */
     .photoCM2C {
         width: 100%;
     }
+
+    /* Cible l'image CM2C si elle a une classe, ou directement l'image après l'article 5 */
+    .logo-cm2c,
+    .mentions-cm2c img {
+        display: block;
+        width: 100%;
+        max-width: 280px;
+        /* Ajuste entre 220px et 320px sur mobile */
+        height: auto;
+        margin: 16px auto;
+        border-radius: 8px;
+    }
+
 
     .icoDS {
         display: block;

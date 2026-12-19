@@ -9,11 +9,12 @@ require_once __DIR__ . '/config.php';
     <title>Solution E-commerce Clé en Main — 990€ HT | Benjamin Louis</title>
     <meta name="description" content="Obtenez votre boutique en ligne professionnelle clé en main pour 990€ HT. Déploiement rapide et paiement sécurisé.">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
     <!--<link rel="stylesheet" href="style.css">-->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="canonical" href="https://benjaminlouis.eu/solution.php">
+    <!--<link rel="canonical" href="https://benjaminlouis.eu/solution.php">-->
 
-    <script type="application/ld+json">
+    <!--<script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@graph": [
@@ -43,16 +44,16 @@ require_once __DIR__ . '/config.php';
     
       ]
     }
-    </script>
+    </script>-->
     <!-- Open Graph -->
-    <meta property="og:title" content="Solution E-commerce Clé en Main – 990€ HT | Benjamin Louis">
+    <!--<meta property="og:title" content="Solution E-commerce Clé en Main – 990€ HT | Benjamin Louis">
     <meta property="og:description" content="Obtenez votre boutique en ligne professionnelle clé en main, sans abonnement, avec paiement sécurisé et gestion simplifiée.">
     <meta property="og:url" content="https://benjaminlouis.eu/solution.php">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Benjamin Louis">
     <meta property="og:image" content="https://benjaminlouis.eu/images/logoBenjaminLouis.png">
     <meta property="og:image:alt" content="Solution E-commerce Clé en Main – 990€ HT par Benjamin Louis">
-    <meta property="og:locale" content="fr_FR">
+    <meta property="og:locale" content="fr_FR">-->
        
 </head>
 

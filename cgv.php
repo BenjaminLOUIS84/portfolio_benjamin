@@ -13,7 +13,7 @@ $texts = [
         's2_title' => '2. Prestations et Options :',
         's2_text' => 'La prestation de base comprend la livraison d\'une solution e-commerce clé en main en version mono-langue (français) au tarif de 990 € HT (1 188 € TTC). Des options complémentaires, notamment la configuration multilingue, peuvent être souscrites lors de la commande ou ultérieurement.',
         's3_title' => '3. Tarifs et Modalités de paiement :',
-        's3_text' => 'Les prix sont indiqués en Euros HT et TTC. Le paiement s\'effectue au comptant lors de la commande par carte bancaire via la plateforme sécurisée Stripe. L\'exécution de la prestation débute dès la validation du paiement.',
+        's3_text' => 'Les prix sont indiqués en Euros HT et TTC. Le paiement s\'effectue au comptant lors de la commande par carte bancaire via la plateforme sécurisée Stripe ou par virement bancaire. L\'exécution de la prestation débute dès la validation du paiement.',
         's4_title' => '4. Droit de rétractation et Exécution immédiate :',
         's4_text' => 'Conformément aux dispositions du Code de la consommation applicables entre professionnels (B2B), et compte tenu du démarrage immédiat de la prestation à la demande expresse du client lors de la validation du formulaire, le client renonce expressément à son droit de rétractation.',
         's5_title' => '5. Obligations du client et Livraison :',
@@ -53,7 +53,7 @@ $texts = [
         's2_title' => '2. Services and Options :',
         's2_text' => 'The base service includes the delivery of a turn-key single-language (French) e-commerce solution at €990 excl. VAT (€1,188 incl. VAT). Additional options, including multi-language configuration, can be purchased during checkout or later.',
         's3_title' => '3. Pricing and Payment Terms :',
-        's3_text' => 'Prices are stated in Euros (excl. and incl. VAT). Payment is due in full at checkout via credit card through the secure Stripe platform. Service execution starts immediately upon payment validation.',
+        's3_text' => 'Prices are stated in Euros (excl. and incl. VAT). Payment is due in full at checkout via credit card through the secure Stripe platform or by bank transfer. Service execution starts immediately upon payment validation.',
         's4_title' => '4. Right of Withdrawal and Immediate Execution :',
         's4_text' => 'In accordance with consumer and commercial laws applicable to B2B transactions, and given that service execution begins immediately upon the client\'s express request at checkout, the client expressly waives any right of withdrawal.',
         's5_title' => '5. Client Obligations and Delivery :',
@@ -156,7 +156,7 @@ $t = $texts[$lang];
     <h2><?= $t['s15_title'] ?></h2>
     <p><?= $t['s15_text'] ?></p>
 
-    <p style="margin-top: 40px;"><a href="solution.php"><?= $t['back'] ?></a></p>
+    <p style="margin-top: 40px;"><a href="index.html"><?= $t['back'] ?></a></p>
 
 </body>
 </html>

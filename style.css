@@ -785,27 +785,29 @@ input[type='submit'] {
 }
 
 .icoDS {
-  display: block;
-  width: 120px;        /* Ajuste entre 96px et 160px selon ton goût */
-  max-width: 100%;
-  height: auto;
-  margin: 12px 0;
-  border-radius: 12px; /* Optionnel : arrondit légèrement le portrait */
-  object-fit: cover;
+    display: block;
+    width: 120px;
+    /* Ajuste entre 96px et 160px selon ton goût */
+    max-width: 100%;
+    height: auto;
+    margin: 12px 0;
+    border-radius: 12px;
+    /* Optionnel : arrondit légèrement le portrait */
+    object-fit: cover;
 }
 
-#title14 + a {
-  display: inline-block;
-  vertical-align: middle;
-  margin-right: 12px;
+#title14+a {
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 12px;
 }
 
-#title14 + a .icoDS {
-  display: block;
-  width: 200px;
-  height: 200px;
-  border-radius: 50%;
-  margin: 0;
+#title14+a .icoDS {
+    display: block;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    margin: 0;
 }
 
 
@@ -1326,6 +1328,32 @@ input[type='submit'] {
 
     .photoCM2C {
         width: 100%;
+    }
+
+    .icoDS {
+        display: block;
+        width: 120px;
+        /* Ajuste entre 96px et 160px selon ton goût */
+        max-width: 100%;
+        height: auto;
+        margin: 12px 0;
+        border-radius: 12px;
+        /* Optionnel : arrondit légèrement le portrait */
+        object-fit: cover;
+    }
+
+    #title14+a {
+        display: inline-block;
+        vertical-align: middle;
+        margin-right: 12px;
+    }
+
+    #title14+a .icoDS {
+        display: block;
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        margin: 0;
     }
 
 

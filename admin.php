@@ -381,6 +381,7 @@ if (isset($bdd)) {
 </div>
 
 <script>
+    
 function ouvrirModalDeploy(configToken, slug) {
   const cleanSlug = (slug || '').toLowerCase().replace(/[^a-z0-9_]/g, '');
   const defaultDb = 'toso8422_boutique_' + cleanSlug;

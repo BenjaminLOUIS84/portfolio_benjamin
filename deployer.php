@@ -38,7 +38,7 @@ try {
     die('Erreur BDD : ' . $e->getMessage());
 }
 
-$token = $_GET['token'] ?? '';
+$token = trim($_POST['config_token'] ?? $_GET['token'] ?? '');
 
 if (empty($token)) {
     die("Token de configuration invalide ou absent.");
@@ -46,7 +46,7 @@ if (empty($token)) {
 
 // 1. Récupération des données client
 $stmt = $bdd->prepare("
-    SELECT c.*, p.*
+    SELECT c.*, p.*, c.id AS commande_id
     FROM commandes c
     JOIN prospects_configurations p ON c.id = p.commande_id
     WHERE p.token = ?
@@ -61,35 +61,35 @@ if (!$config) {
 // =========================================================================
 // AJOUT : Inscription des accès du client dans la BDD de la boutique
 // =========================================================================
-try {
+//try {
     // Connexion à la BDD de la boutique
-    $bdd_boutique = new PDO('mysql:host=localhost;dbname=toso8422_boutique;charset=utf8mb4', $username, $password, [
-        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
-    ]);
+   // $bdd_boutique = new PDO('mysql:host=localhost;dbname=toso8422_boutique;charset=utf8mb4', $username, $password, [
+       // PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
+    //]);
 
 
     // On extrait le sous-domaine à partir du nom d'entreprise
     // $subdomain = strtolower(preg_replace('/[^a-zA-Z0-9]/', '', $config['nom_entreprise']));
-    $subdomain = $config['subdomain'];
+  //  $subdomain = $config['subdomain'];
 
     // Insertion / Mise à jour de l'utilisateur avec son sous-domaine
-    $check_stmt = $bdd_boutique->prepare("SELECT id FROM admin_users WHERE username = ?");
-    $check_stmt->execute([$config['email_admin']]);
+   // $check_stmt = $bdd_boutique->prepare("SELECT id FROM admin_users WHERE username = ?");
+  //  $check_stmt->execute([$config['email_admin']]);
 
-    $user_exists = $check_stmt->fetch();
-    if ($user_exists) {
-        $stmt = $bdd_boutique->prepare("UPDATE admin_users SET password_hash = ?, subdomain = ? WHERE username = ?");
-        $stmt->execute([$config['mot_de_passe_hash'], $subdomain, $config['email_admin']]);
-    } else {
-        $stmt = $bdd_boutique->prepare("INSERT INTO admin_users (username, password_hash, subdomain) VALUES (?, ?, ?)");
-        $stmt->execute([$config['email_admin'], $config['mot_de_passe_hash'], $subdomain]);
-    } 
+  //  $user_exists = $check_stmt->fetch();
+ //   if ($user_exists) {
+  //      $stmt = $bdd_boutique->prepare("UPDATE admin_users SET password_hash = ?, subdomain = ? WHERE username = ?");
+ //       $stmt->execute([$config['mot_de_passe_hash'], $subdomain, $config['email_admin']]);
+  //  } else {
+  //      $stmt = $bdd_boutique->prepare("INSERT INTO admin_users (username, password_hash, subdomain) VALUES (?, ?, ?)");
+ //       $stmt->execute([$config['email_admin'], $config['mot_de_passe_hash'], $subdomain]);
+  //  } 
 
 
 
-} catch (Exception $e) {
-    die('Erreur lors de la création du compte boutique : ' . $e->getMessage());
-}
+//} catch (Exception $e) {
+   // die('Erreur lors de la création du compte boutique : ' . $e->getMessage());
+//}
 // =========================================================================
 
 
@@ -251,7 +251,7 @@ $url_admin_client = get_client_admin_url($config['subdomain']);
 $charset = 'UTF-8';
 $subject = mb_encode_mimeheader("Votre boutique est prête ! 🚀", $charset);
 
-$message = "Bonjour " . htmlspecialchars($config['nom_entreprise']) . ",\n\n";
+$message = "Bonjour " . ($config['nom_entreprise']) . ",\n\n";
 $message .= "Votre boutique en ligne a été déployée avec succès !\n\n";
 
 $message .= "👉 Cliquez sur le lien ci-dessous pour accéder directement à votre espace d'administration :\n";

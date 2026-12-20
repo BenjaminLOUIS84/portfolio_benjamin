@@ -294,9 +294,12 @@ if (isset($bdd)) {
 
                                     <?php if (!empty($cmd['config_id'])): ?>
                                         <?php if ($cmd['statut_deploiement'] === 'en_attente'): ?>
-                                            <a href="deployer.php?token=<?= $cmd['config_token'] ?>" onclick="return confirm('Lancer le déploiement de cette boutique ?');" style="padding: 4px 8px; background-color: #38a169; color: white; text-decoration: none; border-radius: 4px; font-size: 0.85rem; font-weight: bold;">
+                                            <button
+                                                type="button"
+                                                onclick="ouvrirModalDeploy(<?= json_encode((string)($cmd['config_token'] ?? '')) ?>, <?= json_encode((string)($cmd['domaine_souhaite'] ?? '')) ?>)"
+                                                style="padding:4px 8px; background:#16a34a; color:white; border:none; border-radius:4px; cursor:pointer; font-size:0.85rem;">
                                                 🚀 Déployer
-                                            </a>
+                                            </button>
                                         <?php else: ?>
                                             <span style="padding: 4px 8px; background-color: #c6f6d5; color: #22543d; border-radius: 4px; font-size: 0.85rem; font-weight: bold;">
                                                 ✅ Déployé
@@ -338,5 +341,72 @@ if (isset($bdd)) {
             </table>
         </div>
     </div>
+    <!-- Modale de déploiement isolé (BDD client) -->
+    <div id="deployModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:9999; align-items:center; justify-content:center;">
+    <div style="background:#fff; padding:24px; border-radius:10px; width:100%; max-width:440px; box-shadow:0 12px 32px rgba(0,0,0,.25);">
+    <h3 style="margin-top:0;">Déployer la boutique (<span id="deploySlugLabel"></span>)</h3>
+    <p style="font-size:13px; color:#555;">
+      Crée d'abord la base et l'utilisateur dans cPanel, puis renseigne (ou génère) les identifiants à injecter dans <code>db_config.php</code>.
+    </p>
+
+    <form method="POST" action="deployer.php" id="deployForm">
+      <input type="hidden" name="config_token" id="deployConfigToken">
+
+      <label style="display:block; margin-bottom:10px; font-size:14px;">
+        Nom de la base (BDD)
+        <input type="text" name="db_name" id="deployDbName" required pattern="[a-zA-Z0-9_]+" style="width:100%; padding:8px; margin-top:4px;">
+      </label>
+
+      <label style="display:block; margin-bottom:10px; font-size:14px;">
+        Utilisateur MySQL
+        <input type="text" name="db_user" id="deployDbUser" required pattern="[a-zA-Z0-9_]+" style="width:100%; padding:8px; margin-top:4px;">
+      </label>
+
+      <label style="display:block; margin-bottom:14px; font-size:14px;">
+        Mot de passe BDD
+        <div style="display:flex; gap:8px; margin-top:4px;">
+          <input type="text" name="db_pass" id="deployDbPass" required minlength="12" autocomplete="new-password" style="flex:1; padding:8px;">
+          <button type="button" onclick="genererMdpBdd()" style="padding:8px 12px; cursor:pointer;">Générer</button>
+        </div>
+      </label>
+
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button type="button" onclick="fermerModalDeploy()" style="padding:8px 14px; cursor:pointer;">Annuler</button>
+        <button type="submit" style="padding:8px 16px; background:#16a34a; color:#fff; border:none; border-radius:6px; cursor:pointer;">
+          Lancer le déploiement
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+function ouvrirModalDeploy(configToken, slug) {
+  const cleanSlug = (slug || '').toLowerCase().replace(/[^a-z0-9_]/g, '');
+  const defaultDb = 'toso8422_boutique_' + cleanSlug;
+
+  document.getElementById('deployConfigToken').value = configToken;
+  document.getElementById('deploySlugLabel').textContent = cleanSlug;
+  document.getElementById('deployDbName').value = defaultDb;
+  document.getElementById('deployDbUser').value = defaultDb;
+  document.getElementById('deployDbPass').value = '';
+  document.getElementById('deployModal').style.display = 'flex';
+}
+
+function fermerModalDeploy() {
+  document.getElementById('deployModal').style.display = 'none';
+}
+
+function genererMdpBdd() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%*-_';
+  const bytes = new Uint8Array(20);
+  crypto.getRandomValues(bytes);
+  let pwd = '';
+  for (let i = 0; i < bytes.length; i++) {
+    pwd += chars[bytes[i] % chars.length];
+  }
+  document.getElementById('deployDbPass').value = pwd;
+}
+</script>
 </body>
 </html>

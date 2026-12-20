@@ -38,11 +38,6 @@ try {
     die('Erreur BDD : ' . $e->getMessage());
 }
 
-// $commande_id = (int)($_GET['commande_id'] ?? 0);
-//if ($commande_id <= 0) {
-//    die("ID de commande invalide.");
-//}
-
 $token = $_GET['token'] ?? '';
 
 if (empty($token)) {
@@ -72,16 +67,6 @@ try {
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
     ]);
 
-    // // Insertion du compte client s'il n'existe pas déjà
-    // $stmt_user = $bdd_boutique->prepare("
-    //     INSERT INTO admin_users (username, password_hash)
-    //     VALUES (?, ?)
-    //     ON DUPLICATE KEY UPDATE password_hash = VALUES(password_hash)
-    // ");
-    // $stmt_user->execute([
-    //     $config['email_admin'],
-    //     $config['mot_de_passe_hash']
-    // ]);
 
     // On extrait le sous-domaine à partir du nom d'entreprise
     // $subdomain = strtolower(preg_replace('/[^a-zA-Z0-9]/', '', $config['nom_entreprise']));
@@ -108,7 +93,7 @@ try {
 // =========================================================================
 
 
-// 2. LOGIQUE D'AUTO-DÉPLOIEMENT
+// 1. LOGIQUE D'AUTO-DÉPLOIEMENT
 // Copie récursive d'un dossier en excluant certains fichiers/dossiers
 
 function copierDossier($source, $destination, $exclusions = []) {
@@ -166,8 +151,88 @@ if (!copierDossier($dossierSource, $dossierCible, $exclusions)) {
 // Recréer un dossier uploads vide pour le client
 mkdir($dossierCible . '/uploads', 0755, true);
 
+// --- Paramètres BDD client (à récupérer via POST / formulaire de déploiement) ---
+$clientDbName = trim($_POST['db_name'] ?? ('toso8422_boutique_' . $slugClient));
+$clientDbUser = trim($_POST['db_user'] ?? $clientDbName);
+$clientDbPass = $_POST['db_pass'] ?? '';
 
-// 3. Mise à jour du statut
+if ($clientDbPass === '') {
+    die("Erreur : le mot de passe de la base de données client est requis.");
+}
+
+// Sécurité minimale sur les identifiants MySQL (lettres, chiffres, underscore)
+if (!preg_match('/^[a-zA-Z0-9_]+$/', $clientDbName) || !preg_match('/^[a-zA-Z0-9_]+$/', $clientDbUser)) {
+    die("Erreur : nom de base ou utilisateur MySQL invalide.");
+}
+
+$schemaPath = __DIR__ . '/structure_boutique.sql';
+if (!is_file($schemaPath)) {
+    die("Erreur : fichier structure_boutique.sql introuvable.");
+}
+
+// 1. Import du schéma SQL dans la base isolée + création/MAJ du compte admin client
+try {
+    $bddClient = new PDO(
+        'mysql:host=localhost;dbname=' . $clientDbName . ';charset=utf8mb4',
+        $clientDbUser,
+        $clientDbPass,
+        [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+            PDO::MYSQL_ATTR_MULTI_STATEMENTS => true,
+        ]
+    );
+
+    $sqlDump = file_get_contents($schemaPath);
+    // Nettoyage basique des commentaires SQL de ligne
+    $sqlClean = preg_replace('/^\s*(--|#).*$/m', '', $sqlDump);
+    if (trim($sqlClean) !== '') {
+        $bddClient->exec($sqlClean);
+    }
+
+    // Création ou mise à jour du compte admin dans la BDD dédiée du client
+    $checkAdmin = $bddClient->prepare("SELECT id FROM admin_users WHERE username = ?");
+    $checkAdmin->execute([$config['email_admin']]);
+    if ($checkAdmin->fetch()) {
+        $stmtAdmin = $bddClient->prepare("UPDATE admin_users SET password_hash = ?, subdomain = ? WHERE username = ?");
+        $stmtAdmin->execute([$config['mot_de_passe_hash'], $slugClient, $config['email_admin']]);
+    } else {
+        $stmtAdmin = $bddClient->prepare("INSERT INTO admin_users (username, password_hash, subdomain) VALUES (?, ?, ?)");
+        $stmtAdmin->execute([$config['email_admin'], $config['mot_de_passe_hash'], $slugClient]);
+    }
+} catch (Throwable $e) {
+    die("Erreur import SQL / compte client : " . $e->getMessage());
+}
+
+// 2. Génération de db_config.php isolé
+$dbConfigContent = "<?php\n"
+    . "\$host = 'localhost';\n"
+    . "\$dbname = " . var_export($clientDbName, true) . ";\n"
+    . "\$username = " . var_export($clientDbUser, true) . ";\n"
+    . "\$password = " . var_export($clientDbPass, true) . ";\n";
+
+if (file_put_contents($dossierCible . '/db_config.php', $dbConfigContent) === false) {
+    die("Erreur lors de l'écriture de db_config.php.");
+}
+
+// 3. Génération de config.php isolé
+$siteUrl = 'https://' . $slugClient . '.benjaminlouis.eu';
+$configContent = "<?php\n"
+    . "define('SITE_URL', " . var_export($siteUrl, true) . ");\n"
+    . "define('SITE_NAME', " . var_export($config['nom_entreprise'], true) . ");\n"
+    . "define('ADMIN_EMAIL', " . var_export($config['email_admin'], true) . ");\n"
+    . "define('SUBDOMAIN', " . var_export($slugClient, true) . ");\n"
+    . "define('IS_PREPROD', true);\n";
+
+if (file_put_contents($dossierCible . '/config.php', $configContent) === false) {
+    die("Erreur lors de l'écriture de config.php.");
+}
+
+// 4. Blocage SEO tant que la boutique est en préprod
+file_put_contents($dossierCible . '/robots.txt', "User-agent: *\nDisallow: /\n");
+
+
+// 5. Mise à jour du statut
 $update = $bdd->prepare("UPDATE prospects_configurations SET statut_deploiement = 'deploye' WHERE token = ?");
 $update->execute([$token]);
 
@@ -176,7 +241,7 @@ $updateCmd->execute([$config['commande_id']]);
 
 
 
-// 4. Envoi du mail d'accès au client
+// 6. Envoi du mail d'accès au client
 /////////////////////////////////////////////////////
 $to = $config['email_admin'];
 

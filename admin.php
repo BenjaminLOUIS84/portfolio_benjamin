@@ -119,7 +119,7 @@ $search = trim($_GET['search_commande'] ?? '');
 $commandes = [];
 
 if (isset($bdd)) {
-    $sql = "SELECT c.*, p.telephone, p.statut_deploiement, p.id AS config_id
+    $sql = "SELECT c.*, p.telephone, p.statut_deploiement, p.id AS config_id, p.token AS config_token
             FROM commandes c
             LEFT JOIN prospects_configurations p ON c.id = p.commande_id
             WHERE 1=1";
@@ -296,7 +296,9 @@ if (isset($bdd)) {
                                         <?php if ($cmd['statut_deploiement'] === 'en_attente'): ?>
                                             <button
                                                 type="button"
-                                                onclick="ouvrirModalDeploy(<?= json_encode((string)($cmd['config_token'] ?? '')) ?>, <?= json_encode((string)($cmd['domaine_souhaite'] ?? '')) ?>)"
+                                                class="btn-deploy"
+                                                data-token="<?= htmlspecialchars((string)($cmd['config_token'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"
+                                                data-slug="<?= htmlspecialchars((string)($cmd['domaine_souhaite'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"
                                                 style="padding:4px 8px; background:#16a34a; color:white; border:none; border-radius:4px; cursor:pointer; font-size:0.85rem;">
                                                 🚀 Déployer
                                             </button>
@@ -382,6 +384,12 @@ if (isset($bdd)) {
 
 <script>
     
+document.addEventListener('click', function (e) {
+  const btn = e.target.closest('.btn-deploy');
+  if (!btn) return;
+  ouvrirModalDeploy(btn.dataset.token || '', btn.dataset.slug || '');
+});
+
 function ouvrirModalDeploy(configToken, slug) {
   const cleanSlug = (slug || '').toLowerCase().replace(/[^a-z0-9_]/g, '');
   const defaultDb = 'toso8422_boutique_' + cleanSlug;

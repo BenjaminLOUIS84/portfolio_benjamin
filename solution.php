@@ -1,7 +1,21 @@
 <?php
 require_once __DIR__ . '/config.php';
 
+
+// Démarre la session si elle n'est pas déjà ouverte dans config.php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+// Vérifie que l'utilisateur est bien connecté en tant qu'admin
+// (Remplace 'admin_logged_in' par le nom exact de ta variable de session utilisée dans admin.php)
+if (empty($_SESSION['admin_logged'])) {
+    header('Location: https://benjaminlouis.eu/');
+    exit;
+}
 ?>
+
+
 <!DOCTYPE html>
 <html lang="fr" style="height: auto !important; overflow-y: auto !important;">
 <head>

@@ -7,6 +7,12 @@
 //error_reporting(0);
 session_start();
 
+// Sécurité : vérification admin (adapte le nom de la variable de session à ton admin.php)
+if (empty($_SESSION['admin_logged'])) {
+    header('Location: https://benjaminlouis.eu/');
+    exit;
+}
+
 require_once __DIR__ . '/config.php';
 
 if (file_exists(__DIR__ . '/db_config.php')) {
@@ -103,7 +109,62 @@ try {
 
 
 // 2. LOGIQUE D'AUTO-DÉPLOIEMENT
-// ... (Ton code d'instanciation de la boutique) ...
+// Copie récursive d'un dossier en excluant certains fichiers/dossiers
+
+function copierDossier($source, $destination, $exclusions = []) {
+    if (!is_dir($source)) {
+        return false;
+    }
+    if (!is_dir($destination)) {
+        mkdir($destination, 0755, true);
+    }
+
+    $items = scandir($source);
+    foreach ($items as $item) {
+        if ($item === '.' || $item === '..') {
+            continue;
+        }
+        if (in_array($item, $exclusions, true)) {
+            continue;
+        }
+
+        $cheminSource = $source . '/' . $item;
+        $cheminDest = $destination . '/' . $item;
+
+        if (is_dir($cheminSource)) {
+            copierDossier($cheminSource, $cheminDest, $exclusions);
+        } else {
+            copy($cheminSource, $cheminDest);
+        }
+    }
+    return true;
+}
+
+// --- Utilisation pour cloner la boutique modèle ---
+$slugClient = preg_replace('/[^a-z0-9-]/', '', strtolower($config['subdomain']));
+$dossierSource = '/home/toso8422/boutique.benjaminlouis.eu';
+$dossierCible  = '/home/toso8422/' . $slugClient . '.benjaminlouis.eu';
+
+// On exclut les configs propres au master, les caches et les uploads de test
+$exclusions = [
+    '.git',
+    'config.php',
+    'db_config.php',
+    'uploads',
+    'robots.txt',
+    'sitemap.xml'
+];
+
+if (is_dir($dossierCible)) {
+    die("Erreur : le dossier cible existe déjà ($dossierCible).");
+}
+
+if (!copierDossier($dossierSource, $dossierCible, $exclusions)) {
+    die("Erreur lors de la copie des fichiers de la boutique.");
+}
+
+// Recréer un dossier uploads vide pour le client
+mkdir($dossierCible . '/uploads', 0755, true);
 
 
 // 3. Mise à jour du statut
@@ -111,7 +172,7 @@ $update = $bdd->prepare("UPDATE prospects_configurations SET statut_deploiement 
 $update->execute([$token]);
 
 $updateCmd = $bdd->prepare("UPDATE commandes SET statut = 'deploye' WHERE id = ?");
-$updateCmd->execute([$commande_id]);
+$updateCmd->execute([$config['commande_id']]);
 
 
 

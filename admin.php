@@ -185,6 +185,7 @@ if (isset($bdd)) {
                 gap: 12px !important;
             }
         }
+        .boutonFunction {display: contents;}
     </style>
 </head>
 <body>
@@ -193,9 +194,9 @@ if (isset($bdd)) {
         <div class="top">
             <h1>Commandes benjaminlouis.eu</h1><br>
            
-            <div>
+            <div class="boutonFunction">
                 <a href="https://benjaminlouis.eu" class="btn-out" style="margin-right: 15px; font-size: 14px; color: #64748b;">Aller sur ma landing page</a>
-                <a href="https://benjaminlouis.eu/solution.php" class=""btn-out" style="margin-right: 15px; font-size: 14px; color: #64748b;">Créer une Boutique</a>
+                <a href="https://benjaminlouis.eu/solution.php" class="btn-out" style="margin-right: 15px; font-size: 14px; color: #64748b;">Créer une Boutique</a>
             </div>
 
             <div>

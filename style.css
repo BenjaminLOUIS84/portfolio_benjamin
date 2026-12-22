@@ -63,6 +63,8 @@ main {
 body {
     display: flex;
     flex-direction: column;
+    overflow-x: hidden;
+    max-width: 100%;
 }
 
 /* SÉLECTEUR DE LANGUE (Version Flexbox alignée) */
@@ -445,6 +447,8 @@ figcaption {
     background: var(--color-primary);
     color: var(--color-secondary);
     font-weight: lighter;
+    max-width: 100%;
+    overflow: hidden;
 }
 
 .outils p {
@@ -466,13 +470,13 @@ figcaption {
 
 /* Animation Scroller les caroussels automatiquement*/
 
-@keyframes scroll {
+/* @keyframes scroll {
     0% {
         transform: translateX(0);
     }
 
     100% {
-        transform: translateX(calc(-260px * 7));
+        transform: translateX(calc(-160px * 7));
     }
 }
 
@@ -495,10 +499,77 @@ figcaption {
     scroll-snap-align: start;
     padding-left: 20px;
 
-    /*Pour scroller auto*/
+   
     animation: scroll 30s linear infinite;
+} */
+
+/* CORRECTIF CAROUSSEL */
+
+@keyframes scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
 }
 
+.container6 {
+  position: relative;
+  overflow: hidden;
+  /* display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 24px;
+  padding: 28px 16px 8px; */
+  max-width: 100%;
+  padding-top: 28px;
+  box-sizing: border-box;
+}
+
+/* Si tu dupliques les <img> dans .container6, enveloppe-les dans un .track ou applique l'anim au track */
+.container6-track {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: max-content;
+  animation: scroll 20s linear infinite;
+  will-change: transform;
+}
+
+.container6 img {
+  flex: 0 0 auto;
+  width: auto;
+  height: 58px;
+  max-width: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* @media (max-width: 480px) {
+  .container6,
+  .container6-track {
+    gap: 18px;
+  }
+
+  .container6 img {
+    width: 48px;
+    height: 84px;
+  }
+} */
+
+@media (max-width: 768px) {
+  .container6-track {
+    gap: 20px;
+  }
+
+  .container6-track img {
+    width: auto !important;
+    height: 44px !important;
+    max-width: 84px !important;
+    object-fit: contain;
+  }
+}
 
 /* PORTFOLIO///////////////////////////////////////////////////////////////////// */
 

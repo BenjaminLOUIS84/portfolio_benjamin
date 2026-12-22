@@ -472,7 +472,7 @@ figcaption {
     }
 
     100% {
-        transform: translateX(calc(-260px * 4));
+        transform: translateX(calc(-160px * 4));
     }
 }
 

@@ -546,35 +546,6 @@ figcaption {
   display: block;
 }
 
-/* @media (max-width: 480px) {
-  .container6,
-  .container6-track {
-    gap: 18px;
-  }
-
-  .container6 img {
-    width: 48px;
-    height: 84px;
-  }
-} */
-
-/* Mode PC : affichage fixe, centré et sans doublons */
-@media (min-width: 769px) {
-  .container6-track {
-    animation: none;
-    transform: none;
-    width: 100%;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 36px;
-  }
-
-  /* Masque automatiquement les icônes dupliquées (à partir de la 6e) */
-  /* Ajuste le chiffre si tu n'as pas 5 icônes différentes par ligne */
-  .container6-track img:nth-child(n + 6) {
-    display: none;
-  }
-}
 
 @media (max-width: 768px) {
   .container6-track {

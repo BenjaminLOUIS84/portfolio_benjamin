@@ -462,7 +462,7 @@ figcaption {
     justify-content: center;
 }
 
-/*////////////////////////////////////CSS CAROUSSEL////*/
+/*////////////////////////////////////CSS CAROUSEL////*/
 
 /* Animation Scroller les caroussels automatiquement*/
 
@@ -472,7 +472,7 @@ figcaption {
     }
 
     100% {
-        transform: translateX(calc(-160px * 4));
+        transform: translateX(calc(-260px * 7));
     }
 }
 
@@ -487,7 +487,7 @@ figcaption {
 }
 
 .container6 img {
-    /* position: sticky; */
+    position: sticky;
     width: 15%;
     height: 10%;
     object-fit: cover;
@@ -495,63 +495,10 @@ figcaption {
     scroll-snap-align: start;
     padding-left: 20px;
 
-   
-    animation: scroll 20s linear infinite;
+    /*Pour scroller auto*/
+    animation: scroll 30s linear infinite;
 }
 
-/* CORRECTIF////////////////////////////////CSS Caroussel */
-
-/* @keyframes scroll {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.container6 {
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 24px;
-  padding: 28px 16px 8px;
-  width: 100%;
-  box-sizing: border-box;
-} */
-
-/* Si tu dupliques les <img> dans .container6, enveloppe-les dans un .track ou applique l'anim au track */
-/* .container6-track {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  width: max-content;
-  animation: scroll 14s linear infinite;
-  will-change: transform;
-}
-
-.container6 img {
-  flex: 0 0 auto;
-  width: 64px;
-  height: 64px;
-  object-fit: contain;
-  display: block;
-  animation: scroll 14s linear infinite;
-}
-
-@media (max-width: 480px) {
-  .container6,
-  .container6-track {
-    gap: 18px;
-  }
-
-  .container6 img {
-    width: 54px;
-    height: 54px;
-  }
-} */
 
 /* PORTFOLIO///////////////////////////////////////////////////////////////////// */
 

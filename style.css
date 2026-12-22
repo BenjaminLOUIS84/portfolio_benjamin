@@ -505,7 +505,7 @@ figcaption {
 
 /* CORRECTIF CAROUSSEL */
 
-@keyframes scroll {
+@keyframes scroll-loop {
   0% {
     transform: translate3d(0, 0, 0);
   }
@@ -523,8 +523,8 @@ figcaption {
   gap: 24px;
   padding: 28px 16px 8px; */
   max-width: 100%;
-  padding-top: 28px;
-  box-sizing: border-box;
+  /* padding-top: 28px;
+  box-sizing: border-box; */
 }
 
 /* Si tu dupliques les <img> dans .container6, enveloppe-les dans un .track ou applique l'anim au track */
@@ -540,8 +540,8 @@ figcaption {
 .container6 img {
   flex: 0 0 auto;
   width: auto;
-  height: 58px;
-  max-width: 100%;
+  height: 48px;
+  width: auto;
   object-fit: contain;
   display: block;
 }
@@ -557,6 +557,24 @@ figcaption {
     height: 84px;
   }
 } */
+
+/* Mode PC : affichage fixe, centré et sans doublons */
+@media (min-width: 769px) {
+  .container6-track {
+    animation: none;
+    transform: none;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 36px;
+  }
+
+  /* Masque automatiquement les icônes dupliquées (à partir de la 6e) */
+  /* Ajuste le chiffre si tu n'as pas 5 icônes différentes par ligne */
+  .container6-track img:nth-child(n + 6) {
+    display: none;
+  }
+}
 
 @media (max-width: 768px) {
   .container6-track {

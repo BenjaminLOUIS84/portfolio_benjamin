@@ -19,26 +19,35 @@ window.addEventListener("scroll", function () {
 }, false);
 
 function updateTotal() {
-    const basePriceHT = 990;
-    const optionPriceHT = 290;
-    const tvaRate = 1.20; // 20% TVA
+  const basePriceHT = 990;
+  const optionPriceHT = 290;
+  const tvaRate = 1.20; // 20% TVA
 
-    const checkbox = document.getElementById('opt_multilingue');
-    const hasOption = (checkbox && checkbox.checked);
+  const checkbox = document.getElementById('opt_multilingue');
+  const hasOption = (checkbox && checkbox.checked);
 
-    // Calculs
-    const totalHT = hasOption ? (basePriceHT + optionPriceHT) : basePriceHT;
-    const totalTTC = Math.round(totalHT * tvaRate);
+  // Calculs
+  const totalHT = hasOption ? (basePriceHT + optionPriceHT) : basePriceHT;
+  const totalTTC = Math.round(totalHT * tvaRate);
 
-    // Ciblage du bouton
-    const submitBtn = document.getElementById('submit-btn') || document.querySelector('button[type="submit"]');
+  // Ciblage du bouton
+  const submitBtn = document.getElementById('submit-btn') || document.querySelector('button[type="submit"]');
 
-    if (submitBtn) {
-        submitBtn.innerHTML = `Procéder au paiement (${totalHT} € HT / ${totalTTC} € TTC)`;
-    }
+  if (submitBtn) {
+    submitBtn.innerHTML = `Procéder au paiement (${totalHT} € HT / ${totalTTC} € TTC)`;
+  }
 }
 
 // Sécurité au chargement
 document.addEventListener('DOMContentLoaded', updateTotal);
 
- 
+
+document.querySelectorAll('.container6-track').forEach((track) => {
+  const baseHTML = track.innerHTML;
+  // Duplique assez de fois pour dépasser largement la largeur PC et mobile
+  while (track.scrollWidth < track.parentElement.clientWidth * 2.5) {
+    track.insertAdjacentHTML('beforeend', baseHTML);
+  }
+});
+
+

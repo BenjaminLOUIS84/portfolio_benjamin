@@ -468,97 +468,56 @@ figcaption {
 
 /*////////////////////////////////////CSS CAROUSEL////*/
 
-/* Animation Scroller les caroussels automatiquement*/
 
-/* @keyframes scroll {
-    0% {
-        transform: translateX(0);
-    }
-
-    100% {
-        transform: translateX(calc(-160px * 7));
-    }
-}
 
 .container6 {
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    justify-content: left;
-    scroll-snap-type: x mandatory;
-    flex-direction: row;
-    padding-top: 40px;
-}
-
-.container6 img {
-    position: sticky;
-    width: 15%;
-    height: 10%;
-    object-fit: cover;
-    flex-shrink: 0;
-    scroll-snap-align: start;
-    padding-left: 20px;
-
-   
-    animation: scroll 30s linear infinite;
-} */
-
-/* CORRECTIF CAROUSSEL */
-
-@keyframes scroll-loop {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.container6 {
-  position: relative;
-  overflow: hidden;
-  /* display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 24px;
-  padding: 28px 16px 8px; */
+  width: 100%;
   max-width: 100%;
-  /* padding-top: 28px;
-  box-sizing: border-box; */
+  overflow: hidden;
+  padding: 16px;
+  box-sizing: border-box;
 }
 
-/* Si tu dupliques les <img> dans .container6, enveloppe-les dans un .track ou applique l'anim au track */
 .container6-track {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
-  gap: 24px;
-  width: max-content;
-  animation: scroll 20s linear infinite;
-  will-change: transform;
+  gap: 24px 32px;
+  width: 100%;
+  animation: none;
+  transform: none;
 }
 
 .container6 img {
   flex: 0 0 auto;
   width: auto;
   height: 48px;
-  width: auto;
+  max-width: 96px;
   object-fit: contain;
   display: block;
 }
 
-
 @media (max-width: 768px) {
   .container6-track {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
     gap: 20px;
   }
 
+  .container6-track::-webkit-scrollbar {
+    display: none;
+  }
+
   .container6-track img {
-    width: auto !important;
-    height: 44px !important;
-    max-width: 84px !important;
-    object-fit: contain;
+    height: 44px;
+    max-width: 84px;
   }
 }
+
 
 /* PORTFOLIO///////////////////////////////////////////////////////////////////// */
 
@@ -1547,5 +1506,10 @@ input[type='submit'] {
         }
     }
 
+    
 
 }
+
+
+
+ 

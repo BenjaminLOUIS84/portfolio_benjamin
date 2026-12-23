@@ -42,12 +42,4 @@ function updateTotal() {
 document.addEventListener('DOMContentLoaded', updateTotal);
 
 
-document.querySelectorAll('.container6-track').forEach((track) => {
-  const baseHTML = track.innerHTML;
-  // Duplique assez de fois pour dépasser largement la largeur PC et mobile
-  while (track.scrollWidth < track.parentElement.clientWidth * 2.5) {
-    track.insertAdjacentHTML('beforeend', baseHTML);
-  }
-});
-
 
